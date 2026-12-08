@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Pusat Developer v2.1 — KSM_KMK</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg-main: #07111F;
+      --bg-side: #0B192C;
+      --bg-card: #10233D;
+      --bg-input: #081526;
+      --border: rgba(148, 163, 184, 0.2);
+      --accent: #38BDF8;
+      --accent-dark: #0284C7;
+      --green: #22C55E;
+      --red: #EF4444;
+      --amber: #F59E0B;
+      --purple: #A855F7;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* LOADING BAR */
+    .loading-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--green));
+      z-index: 400;
+      display: none;
+    }
+    .loading-bar.active { display: block; }
+
+    /* ==================== LAYAR LOGIN GERBANG ==================== */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(34, 197, 94, 0.08), transparent 45%),
+        var(--bg-main);
+    }
+    .login-screen.hidden { display: none; }
+
+    .login-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--bg-side);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .login-head { text-align: center; margin-bottom: 22px; }
+    .login-title { margin-top: 10px; font-size: 22px; font-weight: 800; }
+    .login-title span { color: var(--accent); }
+    .login-desc { margin-top: 6px; font-size: 12.8px; color: var(--muted); line-height: 1.5; }
+
+    .login-panel {
+      background: rgba(8, 21, 38, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .google-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .login-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      display: none;
+    }
+    .login-msg.show { display: block; }
+    .login-msg.err {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #FECACA;
+    }
+    .login-msg.info {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #BAE6FD;
+    }
+
+    .login-foot-link {
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* ==================== APP SHELL (DASHBOARD) ==================== */
+    .app-shell {
+      display: none;
+      min-height: 100vh;
+    }
+    .app-shell.active { display: flex; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 276px;
+      background: var(--bg-side);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand-head {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7DD3FC;
+    }
+
+    .brand-title { margin-top: 8px; font-size: 18.5px; font-weight: 800; }
+    .brand-title span { color: var(--accent); }
+    .brand-sub { margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+
+    .dev-profile {
+      margin: 12px 14px 4px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: rgba(8, 21, 38, 0.85);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dev-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      background: #10233D;
+      flex-shrink: 0;
+    }
+    .dev-info { min-width: 0; flex: 1; }
+    .dev-name { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dev-email { font-size: 10.8px; color: #7DD3FC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .conn-pill {
+      margin: 6px 14px 6px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: rgba(8, 21, 38, 0.75);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .conn-left { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dot.live { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.off  { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+    .nav-list {
+      padding: 8px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+    }
+
+    .nav-btn {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: #CBD5E1;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.08); color: #FFFFFF; }
+    .nav-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.38);
+      color: #7DD3FC;
+    }
+
+    .nav-count {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.16);
+      color: #E2E8F0;
+    }
+    .nav-count.alert {
+      background: rgba(239, 68, 68, 0.25);
+      border: 1px solid rgba(239, 68, 68, 0.6);
+      color: #FCA5A5;
+    }
+
+    .side-foot {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .sync-meta { font-size: 11px; color: var(--muted); text-align: center; }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      padding: 14px 26px;
+      background: rgba(11, 25, 44, 0.8);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar h1 { font-size: 19px; font-weight: 800; }
+    .topbar-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .topbar-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+    .content { padding: 22px 26px 40px; max-width: 1400px; width: 100%; }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* BUTTONS */
+    .btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      color: #061325;
+    }
+    .btn-success {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86EFAC;
+    }
+    .btn-success:hover { background: rgba(34, 197, 94, 0.3); }
+    .btn-secondary {
+      background: rgba(148, 163, 184, 0.12);
+      border-color: var(--border);
+      color: #E2E8F0;
+    }
+    .btn-secondary:hover { background: rgba(148, 163, 184, 0.22); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #FCA5A5;
+    }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: #FCD34D;
+    }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 7px; }
+    .btn-full { width: 100%; justify-content: center; }
+
+    /* BANNERS */
+    .alert-banner {
+      padding: 13px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .alert-banner.hidden { display: none; }
+    .alert-amber {
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #FDE68A;
+    }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 18px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-val { margin-top: 7px; font-size: 27px; font-weight: 800; }
+    .stat-note { margin-top: 3px; font-size: 11.5px; color: #7DD3FC; }
+
+    /* CARDS & TABLES */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .card-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .card-title { font-size: 14.5px; font-weight: 800; }
+    .toolbar { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+    .input, .select, .textarea {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      padding: 8px 12px;
+      font-size: 13px;
+      outline: none;
+      width: 100%;
+    }
+    .toolbar .input, .toolbar .select { width: auto; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    .input[readonly] { opacity: 0.72; cursor: not-allowed; }
+    .textarea { resize: vertical; min-height: 70px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    thead th {
+      text-align: left;
+      padding: 11px 14px;
+      background: rgba(8, 21, 38, 0.75);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.11);
+      vertical-align: middle;
+    }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.04); }
+
+    .id-chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      cursor: pointer;
+    }
+    .id-chip:hover { background: rgba(56, 189, 248, 0.26); }
+
+    .sub-text { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .silsilah-text { font-size: 11.5px; color: #BAE6FD; margin-top: 3px; line-height: 1.4; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 10.8px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .badge-ok     { background: rgba(34, 197, 94, 0.16); color: #86EFAC; border: 1px solid rgba(34, 197, 94, 0.38); }
+    .badge-off    { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.38); }
+    .badge-warn   { background: rgba(245, 158, 11, 0.16); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.38); }
+    .badge-info   { background: rgba(56, 189, 248, 0.15); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-purple { background: rgba(168, 85, 247, 0.16); color: #D8B4FE; border: 1px solid rgba(168, 85, 247, 0.4); }
+
+    .pair-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pair-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(15, 39, 71, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #BAE6FD;
+    }
+
+    .empty-row { text-align: center; padding: 28px 16px !important; color: var(--muted); }
+
+    /* PENDING QUEUE CARDS */
+    .queue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 14px;
+      padding: 16px;
+    }
+    .queue-card {
+      background: rgba(8, 21, 38, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .queue-ref-box {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* FORM & MODAL */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 12px; font-weight: 700; color: #CBD5E1; }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 9px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .check-item:hover { background: rgba(56, 189, 248, 0.08); }
+    .check-item input { accent-color: var(--accent); width: 15px; height: 15px; }
+
+    .mapping-box {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: rgba(8, 21, 38, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 16px;
+      font-size: 12.3px;
+      line-height: 1.7;
+      color: #CBD5E1;
+    }
+    .mapping-box code { color: #7DD3FC; font-family: Consolas, "Courier New", monospace; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 10, 20, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 620px;
+      background: var(--bg-side);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 15px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body { padding: 18px 20px; max-height: 74vh; overflow-y: auto; }
+    .modal-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      background: rgba(8, 21, 38, 0.5);
+    }
+
+    .stars { color: #FBBF24; letter-spacing: 1px; font-size: 13px; }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 350;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: #0F2948;
+      border: 1px solid var(--accent);
+      color: #F8FAFC;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1080px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="loading-bar" id="loadingBar"></div>
+
+  <!-- ==================== 1. GERBANG LOGIN GOOGLE DEVELOPER ==================== -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-head">
+        <span class="brand-tag">MASTER DEVELOPER KSM_KMK</span>
+        <div class="login-title"><span>Admin</span> Pusat PC <small style="font-size:12px;color:#7DD3FC;">v2.1</small></div>
+        <div class="login-desc">Akses khusus Gmail Developer resmi. Data tidak dimuat sebelum identitas Google diverifikasi oleh server pusat.</div>
+      </div>
+
+      <!-- Panel Pengaturan Awal Per PC (URL & Client ID disimpan lokal di browser PC ini saja) -->
+      <div class="login-panel" id="loginSetupBox">
+        <div style="font-size:12.5px; font-weight:800; color:#7DD3FC; margin-bottom:10px;">Pengaturan Koneksi PC Ini (Isi Sekali Saja)</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="form-group">
+            <label>URL Web App Backend_pusat_KSM_KMK (/exec)</label>
+            <input type="url" class="input" id="loginCfgUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+          </div>
+          <div class="form-group">
+            <label>Google OAuth Client ID (dari GCC)</label>
+            <input type="text" class="input" id="loginCfgClientId" autocomplete="off" placeholder="1234567890-xxxx.apps.googleusercontent.com">
+          </div>
+          <div class="form-group">
+            <label>Label Perangkat Ini (untuk catatan Log)</label>
+            <input type="text" class="input" id="loginCfgDevice" autocomplete="off" placeholder="Contoh: PC Bengkel atau PC Rumah">
+          </div>
+          <button class="btn btn-primary btn-full" id="btnSaveLoginSetup">Simpan &amp; Tampilkan Login Google</button>
+        </div>
+      </div>
+
+      <!-- Panel Tombol Login Google -->
+      <div class="login-panel" id="loginBtnSection" style="display:none;">
+        <div class="google-wrap">
+          <div style="font-size:12.5px; color:#CBD5E1; text-align:center;">Klik tombol di bawah dan pilih akun <b>Gmail Developer</b> Anda:</div>
+          <div id="googleBtnWrap"></div>
+          <div class="sub-text" id="loginConfigPreview" style="text-align:center;"></div>
+        </div>
+      </div>
+
+      <div class="login-msg" id="loginStatusMsg"></div>
+
+      <div class="login-foot-link">
+        <button class="btn btn-secondary btn-sm" id="btnToggleLoginSetup" style="display:none;">Ubah URL Server / Client ID</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. DASHBOARD UTAMA (TERBUKA SETELAH LOGIN) ==================== -->
+  <div class="app-shell" id="appShell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-head">
+        <span class="brand-tag">MASTER DEVELOPER KSM_KMK</span>
+        <div class="brand-title"><span>Admin</span> Pusat PC <small style="font-size:11px;color:#7DD3FC;">v2.1</small></div>
+        <div class="brand-sub">Backend_pusat_KSM_KMK</div>
+      </div>
+
+      <div class="dev-profile">
+        <img class="dev-avatar" id="devAvatar" alt="Dev" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2310233D'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='%237DD3FC' font-family='sans-serif' font-size='15' font-weight='bold'%3ED%3C/text%3E%3C/svg%3E">
+        <div class="dev-info">
+          <div class="dev-name" id="devName">Developer</div>
+          <div class="dev-email" id="devEmail">-</div>
+        </div>
+      </div>
+
+      <div class="conn-pill">
+        <div class="conn-left">
+          <span class="dot off" id="connDot"></span>
+          <span id="connText">Menghubungkan...</span>
+        </div>
+        <span style="font-size:10.5px; color:#94A3B8;" id="devDeviceTag">PC</span>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="overview">
+          <span>Ringkasan Pusat</span>
+        </button>
+        <button class="nav-btn" data-view="invites">
+          <span>Link Kunci &amp; Antrean</span>
+          <span class="nav-count" id="navCountPending">0</span>
+        </button>
+        <button class="nav-btn" data-view="bengkel">
+          <span>Master Bengkel</span>
+          <span class="nav-count" id="navCountBengkel">0</span>
+        </button>
+        <button class="nav-btn" data-view="konsumen">
+          <span>Master Konsumen</span>
+          <span class="nav-count" id="navCountKonsumen">0</span>
+        </button>
+        <button class="nav-btn" data-view="feedback">
+          <span>Laporan &amp; Rating</span>
+          <span class="nav-count" id="navCountTiket">0</span>
+        </button>
+        <button class="nav-btn" data-view="logs">
+          <span>Log Aktivitas</span>
+        </button>
+        <button class="nav-btn" data-view="settings">
+          <span>Koneksi &amp; Keamanan</span>
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <button class="btn btn-secondary btn-full" id="btnRefreshData">Muat Ulang Data Live</button>
+        <button class="btn btn-danger btn-full" id="btnLogoutSide">Keluar / Kunci Layar</button>
+        <div class="sync-meta" id="syncMeta">Auto-cek: 45 detik</div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Ringkasan Pusat</h1>
+          <div class="topbar-sub" id="pageSub">Kontrol Live Database Pusat_KSM_KMK_Developer (v2.1 OAuth)</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-amber" id="btnOpenNotifModal">Kirim Notifikasi</button>
+          <button class="btn btn-primary" id="btnOpenAddKeyLink">+ Add Key LINK</button>
+          <button class="btn btn-danger btn-sm" id="btnLogoutTop" title="Kunci layar saat meninggalkan PC">Kunci</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- BANNER ANTREAN PENDING -->
+        <div class="alert-banner alert-amber hidden" id="pendingBanner">
+          <div id="pendingBannerText">Ada pengajuan bengkel baru menunggu verifikasi &amp; aktivasi.</div>
+          <button class="btn btn-primary btn-sm" data-jump="invites">Proses Antrean</button>
+        </div>
+
+        <!-- 1. RINGKASAN PUSAT -->
+        <section class="view-panel active" id="view-overview">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Bengkel Aktif</div>
+              <div class="stat-val" id="statAktifBengkel">0</div>
+              <div class="stat-note" id="statTotalBengkel">dari 0 total</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Antrean Pending</div>
+              <div class="stat-val" id="statPendingBengkel" style="color:#FCD34D;">0</div>
+              <div class="stat-note">Menunggu aktivasi</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Link Kunci Aktif</div>
+              <div class="stat-val" id="statLinkTersedia">0</div>
+              <div class="stat-note">Status TERSEDIA</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Total Konsumen</div>
+              <div class="stat-val" id="statTotalKonsumen">0</div>
+              <div class="stat-note" id="statPairedKonsumen">0 ter-pairing</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Laporan Baru</div>
+              <div class="stat-val" id="statTiketBaru" style="color:#FCA5A5;">0</div>
+              <div class="stat-note">Belum dibalas</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Aktivitas Sistem Terbaru (LOG_KMP-KMK)</div>
+              <button class="btn btn-secondary btn-sm" data-jump="logs">Lihat Semua Log</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Aksi</th>
+                    <th>Target ID</th>
+                    <th>Detail</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewLogBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. LINK KUNCI & ANTREAN PENDING -->
+        <section class="view-panel" id="view-invites">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Antrean Pengajuan Bengkel Menunggu Aktivasi (PENDING)</div>
+              <span class="badge badge-warn" id="queueBadgeCount">0 Antrean</span>
+            </div>
+            <div id="pendingQueueContainer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Daftar Link Kunci Undangan Developer (LINK_KUNCI)</div>
+              <div class="toolbar">
+                <select class="select" id="filterStatusLink">
+                  <option value="ALL">Semua Status</option>
+                  <option value="TERSEDIA">TERSEDIA</option>
+                  <option value="MENUNGGU_AKTIVASI">MENUNGGU_AKTIVASI</option>
+                  <option value="AKTIF">AKTIF</option>
+                  <option value="DIBATALKAN">DIBATALKAN</option>
+                  <option value="HANGUS">HANGUS</option>
+                  <option value="DITOLAK">DITOLAK</option>
+                </select>
+                <button class="btn btn-primary" id="btnAddKeyLink2">+ Add Key LINK</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kode Kunci &amp; Link</th>
+                    <th>Target Catatan</th>
+                    <th>ID Key Bengkel</th>
+                    <th>Status &amp; Batas Waktu</th>
+                    <th>Keterangan Silsilah</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="linkKunciTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. MASTER BENGKEL -->
+        <section class="view-panel" id="view-bengkel">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Daftar Bengkel Mitra (MASTER_BENGKEL)</div>
+              <div class="toolbar">
+                <input type="text" class="input" id="searchBengkel" placeholder="Cari ID Key, nama, owner, perujuk...">
+                <select class="select" id="filterStatusBengkel">
+                  <option value="ALL">Semua Status</option>
+                  <option value="AKTIF">AKTIF</option>
+                  <option value="PENDING">PENDING</option>
+                  <option value="NONAKTIF">NONAKTIF</option>
+                  <option value="DITOLAK">DITOLAK</option>
+                </select>
+                <button class="btn btn-primary" id="btnAddBengkel">+ Input Bengkel Manual</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID Key Bengkel</th>
+                    <th>Bengkel &amp; Kontak</th>
+                    <th>Jejak Silsilah (Disarankan Oleh)</th>
+                    <th>Masa Aktif &amp; Server</th>
+                    <th>Status</th>
+                    <th>Link &amp; Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="bengkelTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. MASTER KONSUMEN -->
+        <section class="view-panel" id="view-konsumen">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Daftar Konsumen Global (MASTER_KONSUMEN)</div>
+              <div class="toolbar">
+                <input type="text" class="input" id="searchKonsumen" placeholder="Cari ID, nama, Gmail...">
+                <select class="select" id="filterBengkelKonsumen">
+                  <option value="ALL">Semua Bengkel</option>
+                </select>
+                <button class="btn btn-primary" id="btnAddKonsumen">+ Tambah Konsumen</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID Konsumen</th>
+                    <th>Nama &amp; Gmail</th>
+                    <th>No. HP</th>
+                    <th>Bengkel Terhubung</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="konsumenTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. LAPORAN & RATING -->
+        <section class="view-panel" id="view-feedback">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Laporan, Kritik, Saran &amp; Rating (UMPAN_BALIK)</div>
+              <div class="toolbar">
+                <select class="select" id="filterSumberFeedback">
+                  <option value="ALL">Semua Sumber</option>
+                  <option value="KSM">Bengkel (KSM)</option>
+                  <option value="KMK">Konsumen (KMK)</option>
+                </select>
+                <select class="select" id="filterStatusFeedback">
+                  <option value="ALL">Semua Status</option>
+                  <option value="BARU">BARU (Belum Dibalas)</option>
+                  <option value="DIBALAS">DIBALAS</option>
+                  <option value="SELESAI">SELESAI</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tiket &amp; Waktu</th>
+                    <th>Pengirim</th>
+                    <th>Kategori &amp; Rating</th>
+                    <th>Pesan &amp; Balasan Developer</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="feedbackTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. LOG AKTIVITAS -->
+        <section class="view-panel" id="view-logs">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Log Aktivitas Sistem (LOG_KMP-KMK)</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Aksi</th>
+                    <th>Target ID</th>
+                    <th>Detail</th>
+                  </tr>
+                </thead>
+                <tbody id="fullLogBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. KONEKSI & KEAMANAN -->
+        <section class="view-panel" id="view-settings">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Pengaturan Koneksi &amp; Sesi PC Ini</div>
+            </div>
+            <div style="padding: 20px;">
+              <div class="mapping-box">
+                <div><b>Status Keamanan:</b> Terverifikasi lewat <code>Google OAuth 2.0</code> (Khusus 1 Gmail Developer)</div>
+                <div><b>Backend:</b> <code>Backend_pusat_KSM_KMK</code> &rarr; <code>Backend_code.gs</code> (v2.1)</div>
+                <div><b>Database:</b> <code>Database Pusat_KSM_KMK_Developer</code> (5 Tab Aktif)</div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label>URL Web App Deployment Backend_pusat_KSM_KMK</label>
+                  <input type="url" class="input" id="cfgGasUrl" autocomplete="off">
+                </div>
+                <div class="form-group full">
+                  <label>Google OAuth Client ID (GCC)</label>
+                  <input type="text" class="input" id="cfgClientId" autocomplete="off">
+                </div>
+                <div class="form-group">
+                  <label>Label Perangkat Ini</label>
+                  <input type="text" class="input" id="cfgDeviceLabel" autocomplete="off" placeholder="PC Bengkel / PC Rumah">
+                </div>
+                <div class="form-group">
+                  <label>Cek Otomatis Pengajuan Baru (Notifikasi)</label>
+                  <select class="select" id="cfgAutoPoll">
+                    <option value="ON">Aktif (Setiap 45 Detik)</option>
+                    <option value="OFF">Mati (Refresh Manual)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-primary" id="btnSaveConfig">Simpan Pengaturan</button>
+                <button class="btn btn-secondary" id="btnTestInitGas">Tes Koneksi ke Server</button>
+                <button class="btn btn-danger" id="btnLogoutSettings">Keluar dari Sesi PC Ini</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: + ADD KEY LINK -->
+  <div class="modal-backdrop" id="modalAddKeyLink">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>Buat Link Kunci Undangan Baru (+ Add Key LINK)</strong>
+        <button class="btn btn-secondary btn-sm" data-close="modalAddKeyLink">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Catatan Target Bengkel (Untuk Siapa Link Ini Dibuat?)</label>
+            <input type="text" class="input" id="fLinkTarget" placeholder="Contoh: Mas Budi — Berkah Motor Cirebon">
+          </div>
+          <div class="form-group full">
+            <label>Batas Masa Berlaku Link Jika Belum Dipakai</label>
+            <select class="select" id="fLinkExpHours">
+              <option value="24">24 Jam (1 Hari)</option>
+              <option value="48" selected>48 Jam (2 Hari)</option>
+              <option value="72">72 Jam (3 Hari)</option>
+              <option value="168">168 Jam (7 Hari)</option>
+            </select>
+          </div>
+        </div>
+        <div id="newLinkResultBox" style="display:none; margin-top:16px;" class="mapping-box">
+          <div style="color:#86EFAC; font-weight:800; margin-bottom:6px;">Link Kunci Berhasil Dibuat!</div>
+          <div style="word-break:break-all; margin-bottom:10px;"><code id="newLinkResultUrl"></code></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btnCopyNewLink">Salin Link</button>
+            <a class="btn btn-success btn-sm" id="btnWaNewLink" target="_blank" rel="noopener">Bagikan via WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" data-close="modalAddKeyLink">Tutup</button>
+        <button class="btn btn-primary" id="btnSubmitAddKeyLink">Generate Link Kunci</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: VERIFIKASI & AKTIVASI BENGKEL PENDING -->
+  <div class="modal-backdrop" id="modalAktivasi">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>Verifikasi &amp; Kunci Aktivasi Bengkel</strong>
+        <button class="btn btn-secondary btn-sm" data-close="modalAktivasi">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="mapping-box" id="aktInfoBox"></div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label style="color:#FCD34D;">Konfirmasi Cocok-Silang ID Key Bengkel * (Tempel ID Key dari WA)</label>
+            <input type="text" class="input" id="fAktKonfirmasiId" placeholder="Contoh: BERKAH_MOTOR_1762543">
+            <div class="sub-text">Aktivasi otomatis ditolak jika ID Key tidak cocok 100% dengan pengajuan.</div>
+          </div>
+          <div class="form-group full">
+            <label>Catatan Verifikasi / Hasil Telepon Perujuk</label>
+            <input type="text" class="input" id="fAktCatatan" placeholder="Contoh: Sudah telpon Berkah Motor, benar rekan bengkel">
+          </div>
+          <div class="form-group">
+            <label>Tanggal Expired (Kosong = Masa Manfaat)</label>
+            <input type="date" class="input" id="fAktExpired">
+          </div>
+          <div class="form-group">
+            <label>URL Apps Script Bengkel (Opsional)</label>
+            <input type="url" class="input" id="fAktUrlGas" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+        </div>
+        <input type="hidden" id="fAktTargetId">
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button class="btn btn-danger" id="btnTolakDariModal">Tolak &amp; Blokir Gmail</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-secondary" data-close="modalAktivasi">Batal</button>
+          <button class="btn btn-primary" id="btnSubmitAktivasi">Kunci &amp; Aktifkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: FORM TAMBAH / EDIT BENGKEL -->
+  <div class="modal-backdrop" id="modalBengkel">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modalBengkelTitle">Edit Bengkel</strong>
+        <button class="btn btn-secondary btn-sm" data-close="modalBengkel">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ID Key Bengkel (Kosong = Auto-Generate)</label>
+            <input type="text" class="input" id="fBklId" placeholder="Otomatis dari Nama Bengkel">
+          </div>
+          <div class="form-group">
+            <label>Status Akses</label>
+            <select class="select" id="fBklStatus">
+              <option value="AKTIF">AKTIF</option>
+              <option value="NONAKTIF">NONAKTIF</option>
+              <option value="PENDING">PENDING</option>
+              <option value="DITOLAK">DITOLAK</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nama Bengkel *</label>
+            <input type="text" class="input" id="fBklNama" placeholder="Contoh: KD.MOTOR">
+          </div>
+          <div class="form-group">
+            <label>Nama Pemilik / Owner</label>
+            <input type="text" class="input" id="fBklOwner">
+          </div>
+          <div class="form-group">
+            <label>No. WhatsApp</label>
+            <input type="text" class="input" id="fBklWa" placeholder="08xxxxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label>Email Gmail</label>
+            <input type="email" class="input" id="fBklEmail" placeholder="bengkel@gmail.com">
+          </div>
+          <div class="form-group full">
+            <label>Alamat Bengkel</label>
+            <input type="text" class="input" id="fBklAlamat">
+          </div>
+          <div class="form-group">
+            <label>Link Google Maps (Opsional)</label>
+            <input type="url" class="input" id="fBklMaps" placeholder="https://maps.google.com/...">
+          </div>
+          <div class="form-group">
+            <label>Tanggal Expired (Kosong = Masa Manfaat)</label>
+            <input type="date" class="input" id="fBklExpired">
+          </div>
+          <div class="form-group full">
+            <label>URL Apps Script Bengkel</label>
+            <input type="url" class="input" id="fBklUrl" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+          <div class="form-group full">
+            <label>Jejak Silsilah (Terkunci Permanen)</label>
+            <input type="text" class="input" id="fBklSilsilah" readonly>
+          </div>
+          <div class="form-group full">
+            <label>Notifikasi Pusat Khusus Bengkel Ini</label>
+            <input type="text" class="input" id="fBklNotif" placeholder="Kosongkan jika tidak ada pengumuman">
+          </div>
+          <div class="form-group full">
+            <label>Catatan Verifikasi &amp; Internal</label>
+            <textarea class="textarea" id="fBklCatatan"></textarea>
+          </div>
+        </div>
+        <input type="hidden" id="fBklIsEdit" value="0">
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" data-close="modalBengkel">Batal</button>
+        <button class="btn btn-primary" id="btnSubmitBengkel">Simpan Data Bengkel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: FORM KONSUMEN -->
+  <div class="modal-backdrop" id="modalKonsumen">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modalKonsumenTitle">Tambah / Pairing Konsumen</strong>
+        <button class="btn btn-secondary btn-sm" data-close="modalKonsumen">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ID Konsumen</label>
+            <input type="text" class="input" id="fKsmId" readonly placeholder="Otomatis (KSM-0001)">
+          </div>
+          <div class="form-group">
+            <label>Status Akun</label>
+            <select class="select" id="fKsmStatus">
+              <option value="AKTIF">AKTIF</option>
+              <option value="BLOKIR">BLOKIR</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nama Konsumen *</label>
+            <input type="text" class="input" id="fKsmNama">
+          </div>
+          <div class="form-group">
+            <label>No. HP / WhatsApp</label>
+            <input type="text" class="input" id="fKsmHp">
+          </div>
+          <div class="form-group full">
+            <label>Email Gmail Konsumen *</label>
+            <input type="email" class="input" id="fKsmEmail">
+          </div>
+          <div class="form-group full">
+            <label>Pairing ke Bengkel (Bisa pilih lebih dari satu)</label>
+            <div class="check-grid" id="fKsmBengkelChecks"></div>
+          </div>
+          <div class="form-group full">
+            <label>Catatan</label>
+            <textarea class="textarea" id="fKsmCatatan"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" data-close="modalKonsumen">Batal</button>
+        <button class="btn btn-primary" id="btnSubmitKonsumen">Simpan Konsumen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: BALAS LAPORAN / RATING -->
+  <div class="modal-backdrop" id="modalBalas">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>Balas Laporan / Solusi Developer</strong>
+        <button class="btn btn-secondary btn-sm" data-close="modalBalas">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="mapping-box" id="balasInfoBox"></div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Status Tiket</label>
+            <select class="select" id="fBalasStatus">
+              <option value="DIBALAS">DIBALAS</option>
+              <option value="SELESAI">SELESAI</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Tawaran Solusi / Balasan Developer *</label>
+            <textarea class="textarea" id="fBalasTeks" style="min-height:105px;" placeholder="Tulis jawaban, solusi, atau tindak lanjut..."></textarea>
+          </div>
+        </div>
+        <input type="hidden" id="fBalasTiketId">
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" data-close="modalBalas">Batal</button>
+        <button class="btn btn-primary" id="btnSubmitBalas">Kirim Balasan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: KIRIM NOTIFIKASI PUSAT -->
+  <div class="modal-backdrop" id="modalNotif">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>Kirim Notifikasi Pusat ke Bengkel (KSM)</strong>
+        <button class="btn btn-secondary btn-sm" data-close="modalNotif">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Target Penerima</label>
+            <select class="select" id="fNotifTarget"></select>
+          </div>
+          <div class="form-group full">
+            <label>Isi Pesan Notifikasi (Kosongkan untuk menghapus notifikasi aktif)</label>
+            <textarea class="textarea" id="fNotifPesan" style="min-height:100px;" placeholder="Tulis pemberitahuan untuk mitra bengkel..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" data-close="modalNotif">Batal</button>
+        <button class="btn btn-primary" id="btnSubmitNotif">Kirim Notifikasi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_CFG  = 'dev_pusat_ksm_kmk_cfg_v21';
+      const STORAGE_SESS = 'dev_pusat_ksm_kmk_sess_v21';
+
+      let config = loadConfig();
+      let session = loadSession();
+      let db = { bengkel: [], konsumen: [], linkKunci: [], umpanBalik: [], logs: [] };
+      let baseUrlKsm = 'https://joedevan.github.io/keystoremanager/';
+      let baseUrlKmk = 'https://joedevan.github.io/KeyMotorku/';
+      let lastPendingCount = null;
+      let pollTimer = null;
+      let gisRetryTimer = null;
+
+      const VIEW_META = {
+        overview: ['Ringkasan Pusat', 'Kontrol Live Database Pusat_KSM_KMK_Developer (v2.1 OAuth)'],
+        invites:  ['Link Kunci & Antrean', 'Terbitkan Link Kunci Developer dan verifikasi pengajuan bengkel PENDING'],
+        bengkel:  ['Master Bengkel', 'Kelola ID Key bengkel, jejak silsilah, masa aktif, dan link undangan'],
+        konsumen: ['Master Konsumen', 'Kelola ID Konsumen global dan pairing ke bengkel mitra'],
+        feedback: ['Laporan & Rating', 'Kritik, saran, laporan masalah, dan penilaian dari KSM & KMK'],
+        logs:     ['Log Aktivitas', 'Rekam jejak seluruh perubahan sistem di tab LOG_KMP-KMK'],
+        settings: ['Koneksi & Keamanan', 'Pengaturan server, Client ID, dan sesi PC ini']
+      };
+
+      /* ==================== STORAGE & AUTH ==================== */
+      function loadConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_CFG) || 'null');
+          return Object.assign({ gasUrl: '', clientId: '', deviceLabel: 'PC Admin', autoPoll: 'ON' }, saved || {});
+        } catch (e) {
+          return { gasUrl: '', clientId: '', deviceLabel: 'PC Admin', autoPoll: 'ON' };
+        }
+      }
+
+      function saveConfig() {
+        localStorage.setItem(STORAGE_CFG, JSON.stringify(config));
+      }
+
+      function loadSession() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_SESS) || 'null');
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveSession(sessObj) {
+        session = sessObj;
+        if (sessObj) localStorage.setItem(STORAGE_SESS, JSON.stringify(sessObj));
+        else localStorage.removeItem(STORAGE_SESS);
+      }
+
+      function setLoginMessage(text, type) {
+        const el = document.getElementById('loginStatusMsg');
+        if (!text) {
+          el.className = 'login-msg';
+          el.textContent = '';
+          return;
+        }
+        el.className = 'login-msg show ' + (type === 'err' ? 'err' : 'info');
+        el.textContent = text;
+      }
+
+      function showLoginGate(msg, isErr) {
+        stopPolling();
+        document.getElementById('appShell').classList.remove('active');
+        document.getElementById('loginScreen').classList.remove('hidden');
+
+        document.getElementById('loginCfgUrl').value = config.gasUrl || '';
+        document.getElementById('loginCfgClientId').value = config.clientId || '';
+        document.getElementById('loginCfgDevice').value = config.deviceLabel || '';
+
+        const isReady = Boolean(config.gasUrl && config.clientId);
+        document.getElementById('loginSetupBox').style.display = isReady ? 'none' : 'block';
+        document.getElementById('loginBtnSection').style.display = isReady ? 'block' : 'none';
+        document.getElementById('btnToggleLoginSetup').style.display = isReady ? 'inline-flex' : 'none';
+
+        if (isReady) {
+          const shortClient = config.clientId.slice(0, 14) + '...' + config.clientId.slice(-26);
+          document.getElementById('loginConfigPreview').textContent =
+            'Perangkat: ' + (config.deviceLabel || 'PC Admin') + ' · Client ID: ' + shortClient;
+          renderGoogleSignInButton();
+        }
+        setLoginMessage(msg || '', isErr ? 'err' : 'info');
+      }
+
+      function showDashboard() {
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('appShell').classList.add('active');
+        updateProfileUI();
+        updateSettingsUI();
+        setupPolling();
+      }
+
+      function renderGoogleSignInButton() {
+        clearTimeout(gisRetryTimer);
+        const wrap = document.getElementById('googleBtnWrap');
+        if (!config.clientId) return;
+
+        if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+          wrap.innerHTML = '<div class="sub-text">Memuat tombol Login Google...</div>';
+          gisRetryTimer = setTimeout(renderGoogleSignInButton, 400);
+          return;
+        }
+
+        wrap.innerHTML = '';
+        try {
+          window.google.accounts.id.initialize({
+            client_id: config.clientId,
+            callback: handleGoogleCredentialResponse,
+            auto_select: false
+          });
+          window.google.accounts.id.renderButton(wrap, {
+            theme: 'filled_blue',
+            size: 'large',
+            shape: 'pill',
+            text: 'signin_with',
+            width: 300,
+            locale: 'id'
+          });
+        } catch (err) {
+          setLoginMessage('Gagal memuat tombol Google. Periksa format Client ID.', 'err');
+        }
+      }
+
+      async function handleGoogleCredentialResponse(response) {
+        if (!response || !response.credential) {
+          setLoginMessage('Login Google dibatalkan atau token kosong.', 'err');
+          return;
+        }
+        setLoginMessage('Memverifikasi akun Gmail Developer ke server pusat...', 'info');
+        setLoading(true);
+        try {
+          const res = await rawPost({
+            action: 'loginGoogle',
+            idToken: response.credential,
+            deviceLabel: config.deviceLabel || 'PC Admin'
+          });
+          saveSession({
+            token: res.sessionToken,
+            user: res.user
+          });
+          setLoginMessage('', 'info');
+          showDashboard();
+          await refreshData(false);
+        } catch (err) {
+          saveSession(null);
+          setLoginMessage(err.message || 'Gagal verifikasi login.', 'err');
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      async function logoutNow() {
+        const curToken = session && session.token;
+        saveSession(null);
+        db = { bengkel: [], konsumen: [], linkKunci: [], umpanBalik: [], logs: [] };
+        lastPendingCount = null;
+        try {
+          if (window.google && window.google.accounts && window.google.accounts.id) {
+            window.google.accounts.id.disableAutoSelect();
+          }
+        } catch (e) {}
+        if (curToken && config.gasUrl) {
+          rawPost({ action: 'logoutGoogle', sessionToken: curToken }).catch(() => {});
+        }
+        showLoginGate('Anda telah keluar. Layar Admin Pusat terkunci aman.', false);
+      }
+
+      /* ==================== API LAYER ==================== */
+      async function rawPost(payload) {
+        if (!config.gasUrl) throw new Error('URL Web App Backend_pusat_KSM_KMK belum diatur.');
+        const res = await fetch(config.gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const text = await res.text();
+        let json;
+        try { json = JSON.parse(text); } catch (err) {
+          throw new Error('Respon server bukan JSON valid. Pastikan Deployment v2.1 aktif.');
+        }
+        if (!json.ok) {
+          const errObj = new Error(json.error || 'Terjadi kesalahan di server pusat.');
+          errObj.authError = Boolean(json.authError);
+          throw errObj;
+        }
+        return json;
+      }
+
+      async function callGas(action, extra, silent) {
+        if (!session || !session.token) {
+          showLoginGate('Silakan login dengan Gmail Developer terlebih dahulu.', true);
+          throw new Error('Belum login.');
+        }
+        if (!silent) setLoading(true);
+        try {
+          const payload = Object.assign({ action: action, sessionToken: session.token }, extra || {});
+          return await rawPost(payload);
+        } catch (err) {
+          if (err.authError) {
+            saveSession(null);
+            showLoginGate(err.message, true);
+          }
+          throw err;
+        } finally {
+          if (!silent) setLoading(false);
+        }
+      }
+
+      async function refreshData(silent) {
+        if (!session || !session.token) return;
+        try {
+          const res = await callGas('getAll', {}, silent);
+          db = res.data || { bengkel: [], konsumen: [], linkKunci: [], umpanBalik: [], logs: [] };
+          if (res.baseUrlKsm) baseUrlKsm = res.baseUrlKsm;
+          if (res.baseUrlKmk) baseUrlKmk = res.baseUrlKmk;
+          if (res.user) {
+            session.user = res.user;
+            saveSession(session);
+            updateProfileUI();
+          }
+
+          setConnState(true, 'Live v' + (res.version || '2.1'));
+          document.getElementById('syncMeta').textContent =
+            'Sinkron: ' + shortTimeNow() + (config.autoPoll === 'ON' ? ' (Auto 45d)' : '');
+
+          const curPending = (res.summary && res.summary.pendingBengkel) || 0;
+          if (lastPendingCount !== null && curPending > lastPendingCount) {
+            playBeep();
+            showToast('NOTIFIKASI: Ada pengajuan bengkel baru menunggu aktivasi!');
+          }
+          lastPendingCount = curPending;
+
+          renderAll();
+          if (!silent) showToast('Data Live v2.1 berhasil dimuat');
+        } catch (err) {
+          if (!err.authError) {
+            setConnState(false, 'Koneksi Gagal');
+            if (!silent) showToast('Gagal muat Live: ' + err.message);
+          }
+        }
+      }
+
+      function setupPolling() {
+        stopPolling();
+        if (config.autoPoll === 'ON' && config.gasUrl && session && session.token) {
+          pollTimer = setInterval(() => refreshData(true), 45000);
+        }
+      }
+
+      function stopPolling() {
+        if (pollTimer) {
+          clearInterval(pollTimer);
+          pollTimer = null;
+        }
+      }
+
+      /* ==================== HELPERS ==================== */
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function shortTimeNow() {
+        const d = new Date();
+        const p = n => String(n).padStart(2, '0');
+        return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+      }
+
+      function formatWaNumber(num) {
+        let s = String(num || '').replace(/[^0-9]/g, '');
+        if (s.startsWith('0')) s = '62' + s.slice(1);
+        return s;
+      }
+
+      function setLoading(on) {
+        document.getElementById('loadingBar').classList.toggle('active', Boolean(on));
+      }
+
+      function setConnState(ok, label) {
+        document.getElementById('connDot').className = 'dot ' + (ok ? 'live' : 'off');
+        document.getElementById('connText').textContent = label;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => showToast((label || 'Disalin') + ': ' + text));
+        } else {
+          showToast(text);
+        }
+      }
+
+      function playBeep() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+        } catch (e) {}
+      }
+
+      function statusBadge(st) {
+        const s = String(st || '').toUpperCase();
+        if (s === 'AKTIF' || s === 'TERSEDIA' || s === 'SELESAI') return `<span class="badge badge-ok">${esc(s)}</span>`;
+        if (s === 'PENDING' || s === 'MENUNGGU_AKTIVASI' || s === 'BARU') return `<span class="badge badge-warn">${esc(s)}</span>`;
+        if (s === 'DIBALAS') return `<span class="badge badge-info">${esc(s)}</span>`;
+        return `<span class="badge badge-off">${esc(s || '-')}</span>`;
+      }
+
+      /* ==================== UI UPDATES & RENDER ==================== */
+      function updateProfileUI() {
+        const u = (session && session.user) || {};
+        document.getElementById('devName').textContent = u.name || 'Developer';
+        document.getElementById('devEmail').textContent = u.email || '-';
+        document.getElementById('devDeviceTag').textContent = config.deviceLabel || 'PC';
+        if (u.picture) document.getElementById('devAvatar').src = u.picture;
+      }
+
+      function updateSettingsUI() {
+        document.getElementById('cfgGasUrl').value = config.gasUrl || '';
+        document.getElementById('cfgClientId').value = config.clientId || '';
+        document.getElementById('cfgDeviceLabel').value = config.deviceLabel || '';
+        document.getElementById('cfgAutoPoll').value = config.autoPoll || 'ON';
+      }
+
+      function renderAll() {
+        const bklAktif = db.bengkel.filter(b => b.STATUS === 'AKTIF').length;
+        const bklPending = db.bengkel.filter(b => b.STATUS === 'PENDING');
+        const linkAvail = db.linkKunci.filter(l => l.STATUS === 'TERSEDIA').length;
+        const paired = db.konsumen.filter(k => String(k.BENGKEL_TERHUBUNG || '').trim().length > 0).length;
+        const tiketBaru = db.umpanBalik.filter(u => u.STATUS_TIKET === 'BARU').length;
+
+        const elPend = document.getElementById('navCountPending');
+        elPend.textContent = bklPending.length;
+        elPend.classList.toggle('alert', bklPending.length > 0);
+
+        const elTiket = document.getElementById('navCountTiket');
+        elTiket.textContent = tiketBaru;
+        elTiket.classList.toggle('alert', tiketBaru > 0);
+
+        document.getElementById('navCountBengkel').textContent = db.bengkel.length;
+        document.getElementById('navCountKonsumen').textContent = db.konsumen.length;
+
+        const pBanner = document.getElementById('pendingBanner');
+        if (bklPending.length > 0) {
+          pBanner.classList.remove('hidden');
+          document.getElementById('pendingBannerText').innerHTML =
+            `<b>Ada ${bklPending.length} pengajuan bengkel (PENDING) menunggu aktivasi!</b> Cek data perujuk &amp; lakukan cocok-silang ID Key.`;
+        } else {
+          pBanner.classList.add('hidden');
+        }
+
+        document.getElementById('statAktifBengkel').textContent = bklAktif;
+        document.getElementById('statTotalBengkel').textContent = 'dari ' + db.bengkel.length + ' total';
+        document.getElementById('statPendingBengkel').textContent = bklPending.length;
+        document.getElementById('statLinkTersedia').textContent = linkAvail;
+        document.getElementById('statTotalKonsumen').textContent = db.konsumen.length;
+        document.getElementById('statPairedKonsumen').textContent = paired + ' ter-pairing';
+        document.getElementById('statTiketBaru').textContent = tiketBaru;
+
+        populateBengkelFilter();
+        renderPendingQueue(bklPending);
+        renderLinkKunciTable();
+        renderBengkelTable();
+        renderKonsumenTable();
+        renderFeedbackTable();
+        renderLogs();
+      }
+
+      function renderPendingQueue(list) {
+        document.getElementById('queueBadgeCount').textContent = list.length + ' Antrean';
+        const wrap = document.getElementById('pendingQueueContainer');
+        if (!list.length) {
+          wrap.innerHTML = '<div class="empty-row">Tidak ada pengajuan bengkel yang menunggu aktivasi saat ini.</div>';
+          return;
+        }
+
+        const mapBkl = {};
+        db.bengkel.forEach(b => { mapBkl[b.ID_BENGKEL] = b; });
+
+        wrap.innerHTML = `<div class="queue-grid">${list.map(b => {
+          const perujukId = b.DISARANKAN_OLEH || 'DEVELOPER';
+          const perujukObj = mapBkl[perujukId];
+          let refInfoHtml = '';
+          if (perujukId === 'DEVELOPER') {
+            refInfoHtml = `<b>Perujuk:</b> DEVELOPER (Link Kunci: <code>${esc(b.KODE_LINK || '-')}</code>)`;
+          } else if (perujukObj) {
+            const waRef = formatWaNumber(perujukObj.NO_WA);
+            refInfoHtml = `
+              <div><b>Disarankan oleh Bengkel:</b> ${esc(perujukObj.NAMA_BENGKEL)} (<code>${esc(perujukId)}</code>)</div>
+              <div>Owner Perujuk: ${esc(perujukObj.OWNER || '-')} · WA: ${esc(perujukObj.NO_WA || '-')}</div>
+              ${waRef ? `<div style="margin-top:6px;"><a class="btn btn-success btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waRef}?text=${encodeURIComponent('Halo ' + (perujukObj.OWNER || perujukObj.NAMA_BENGKEL) + ', konfirmasi apakah benar Anda menyarankan bengkel ' + b.NAMA_BENGKEL + ' (' + b.ID_BENGKEL + ') untuk instal KSM?')}">Hubungi Perujuk (WA)</a></div>` : ''}
+            `;
+          } else {
+            refInfoHtml = `<b>Disarankan oleh:</b> <code>${esc(perujukId)}</code>`;
+          }
+
+          const waPendaftar = formatWaNumber(b.NO_WA);
+          return `
+            <div class="queue-card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div>
+                  <strong style="font-size:15px;">${esc(b.NAMA_BENGKEL)}</strong>
+                  <div class="sub-text">Owner: ${esc(b.OWNER || '-')} · Daftar: ${esc(b.TGL_DAFTAR || '-')}</div>
+                </div>
+                <span class="id-chip" data-copy="${esc(b.ID_BENGKEL)}" title="Salin ID Key">${esc(b.ID_BENGKEL)}</span>
+              </div>
+              <div class="sub-text" style="color:#CBD5E1;">
+                Gmail: ${esc(b.EMAIL || '-')} · WA: ${esc(b.NO_WA || '-')}<br>
+                Alamat: ${esc(b.ALAMAT || '-')}
+                ${b.LINK_MAPS ? ` · <a href="${esc(b.LINK_MAPS)}" target="_blank" rel="noopener" style="color:#7DD3FC;">Buka Maps</a>` : ''}
+              </div>
+              <div class="queue-ref-box">${refInfoHtml}</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:2px;">
+                <button class="btn btn-primary btn-sm" data-open-akt="${esc(b.ID_BENGKEL)}">Verifikasi &amp; Aktifkan</button>
+                ${waPendaftar ? `<a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waPendaftar}">Chat Pendaftar</a>` : ''}
+                <button class="btn btn-danger btn-sm" data-tolak-bkl="${esc(b.ID_BENGKEL)}">Tolak</button>
+              </div>
+            </div>
+          `;
+        }).join('')}</div>`;
+      }
+
+      function renderLinkKunciTable() {
+        const f = document.getElementById('filterStatusLink').value;
+        const list = db.linkKunci.filter(l => f === 'ALL' || l.STATUS === f);
+        const tbody = document.getElementById('linkKunciTableBody');
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada Link Kunci yang dibuat. Klik "+ Add Key LINK" di kanan atas.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map(l => {
+          const isAvail = l.STATUS === 'TERSEDIA';
+          const waText = encodeURIComponent('Halo, ini Link Kunci Undangan resmi untuk instalasi & pendaftaran aplikasi Key Store Manager (KSM). Link ini khusus 1x pakai:\n\n' + l.URL_LENGKAP);
+          return `
+            <tr>
+              <td>
+                <span class="id-chip" data-copy="${esc(l.URL_LENGKAP)}" title="Klik untuk salin URL lengkap">${esc(l.KODE_KUNCI)}</span>
+                <div class="sub-text" style="max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(l.URL_LENGKAP)}</div>
+              </td>
+              <td>
+                <div>${esc(l.TARGET_CATATAN || '-')}</div>
+                <div class="sub-text">Dibuat: ${esc(l.TGL_BUAT || '-')}</div>
+              </td>
+              <td>
+                ${l.ID_BENGKEL_TERDAFTAR
+                  ? `<span class="id-chip" data-copy="${esc(l.ID_BENGKEL_TERDAFTAR)}">${esc(l.ID_BENGKEL_TERDAFTAR)}</span>`
+                  : '<span class="sub-text">Belum terdaftar</span>'}
+              </td>
+              <td>
+                ${statusBadge(l.STATUS)}
+                <div class="sub-text">Exp: ${esc(l.TGL_EXPIRED_LINK || '-')}</div>
+              </td>
+              <td><div class="silsilah-text">${esc(l.KETERANGAN_SILSILAH || '-')}</div></td>
+              <td>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  ${isAvail ? `<button class="btn btn-secondary btn-sm" data-copy="${esc(l.URL_LENGKAP)}">Salin Link</button>` : ''}
+                  ${isAvail ? `<a class="btn btn-success btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${waText}">Kirim WA</a>` : ''}
+                  ${isAvail ? `<button class="btn btn-danger btn-sm" data-cancel-link="${esc(l.KODE_KUNCI)}">Batalkan</button>` : ''}
+                  ${l.STATUS === 'MENUNGGU_AKTIVASI' && l.ID_BENGKEL_TERDAFTAR ? `<button class="btn btn-primary btn-sm" data-open-akt="${esc(l.ID_BENGKEL_TERDAFTAR)}">Verifikasi</button>` : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderBengkelTable() {
+        const q = document.getElementById('searchBengkel').value.trim().toLowerCase();
+        const st = document.getElementById('filterStatusBengkel').value;
+        const list = db.bengkel.filter(b => {
+          if (st !== 'ALL' && b.STATUS !== st) return false;
+          if (!q) return true;
+          return [b.ID_BENGKEL, b.NAMA_BENGKEL, b.OWNER, b.ALAMAT, b.DISARANKAN_OLEH, b.EMAIL].join(' ').toLowerCase().includes(q);
+        });
+
+        const tbody = document.getElementById('bengkelTableBody');
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada data bengkel yang cocok.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = list.map(b => {
+          const isAktif = b.STATUS === 'AKTIF';
+          const isPending = b.STATUS === 'PENDING';
+          const hasUrl = String(b.URL_GAS_BENGKEL || '').trim().length > 10;
+          const linkKmk = baseUrlKmk + '?b=' + encodeURIComponent(b.ID_BENGKEL);
+          const linkRefKsm = baseUrlKsm + '?ref=' + encodeURIComponent(b.ID_BENGKEL);
+
+          return `
+            <tr>
+              <td>
+                <span class="id-chip" data-copy="${esc(b.ID_BENGKEL)}" title="Salin ID Key">${esc(b.ID_BENGKEL)}</span>
+                <div class="sub-text">${esc(b.TGL_DAFTAR || '')}</div>
+              </td>
+              <td>
+                <strong>${esc(b.NAMA_BENGKEL)}</strong>
+                <div class="sub-text">Owner: ${esc(b.OWNER || '-')} · WA: ${esc(b.NO_WA || '-')}</div>
+                <div class="sub-text">${esc(b.ALAMAT || '-')} ${b.LINK_MAPS ? `· <a href="${esc(b.LINK_MAPS)}" target="_blank" rel="noopener" style="color:#7DD3FC;">Maps</a>` : ''}</div>
+              </td>
+              <td>
+                <span class="badge badge-purple">${esc(b.DISARANKAN_OLEH || 'DEVELOPER')}</span>
+                <div class="silsilah-text">${esc(b.KETERANGAN_SILSILAH || '-')}</div>
+              </td>
+              <td>
+                <div>${b.TGL_EXPIRED ? `<span class="badge badge-info">Exp: ${esc(b.TGL_EXPIRED)}</span>` : '<span class="badge badge-ok">Masa Manfaat</span>'}</div>
+                <div class="sub-text">Server: ${hasUrl ? 'Terpasang' : 'Belum diisi'}</div>
+              </td>
+              <td>
+                ${statusBadge(b.STATUS)}
+                ${b.NOTIFIKASI_PUSAT ? '<div class="sub-text" style="color:#FCD34D;">Ada notifikasi aktif</div>' : ''}
+              </td>
+              <td>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  ${isPending ? `<button class="btn btn-primary btn-sm" data-open-akt="${esc(b.ID_BENGKEL)}">Verifikasi</button>` : ''}
+                  ${isAktif ? `<button class="btn btn-secondary btn-sm" data-copy="${esc(linkKmk)}" title="Link untuk Konsumen KeyMotorku">Link KMK</button>` : ''}
+                  ${isAktif ? `<button class="btn btn-secondary btn-sm" data-copy="${esc(linkRefKsm)}" title="Link Rekomendasi sesama Bengkel KSM">Link Ref</button>` : ''}
+                  <button class="btn btn-secondary btn-sm" data-edit-bkl="${esc(b.ID_BENGKEL)}">Edit</button>
+                  ${!isPending && b.STATUS !== 'DITOLAK' ? `<button class="btn ${isAktif ? 'btn-danger' : 'btn-success'} btn-sm" data-toggle-bkl="${esc(b.ID_BENGKEL)}">${isAktif ? 'Matikan' : 'Aktifkan'}</button>` : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function populateBengkelFilter() {
+        const sel = document.getElementById('filterBengkelKonsumen');
+        const cur = sel.value || 'ALL';
+        let html = '<option value="ALL">Semua Bengkel</option><option value="NONE">Belum Pairing</option>';
+        db.bengkel.forEach(b => {
+          html += `<option value="${esc(b.ID_BENGKEL)}">${esc(b.ID_BENGKEL)} — ${esc(b.NAMA_BENGKEL)}</option>`;
+        });
+        sel.innerHTML = html;
+        sel.value = cur;
+      }
+
+      function renderKonsumenTable() {
+        const q = document.getElementById('searchKonsumen').value.trim().toLowerCase();
+        const fBkl = document.getElementById('filterBengkelKonsumen').value;
+        const mapNama = {};
+        db.bengkel.forEach(b => { mapNama[b.ID_BENGKEL] = b.NAMA_BENGKEL; });
+
+        const list = db.konsumen.filter(k => {
+          const pairs = String(k.BENGKEL_TERHUBUNG || '').split(',').map(s => s.trim()).filter(Boolean);
+          if (fBkl === 'NONE' && pairs.length > 0) return false;
+          if (fBkl !== 'ALL' && fBkl !== 'NONE' && !pairs.includes(fBkl)) return false;
+          if (!q) return true;
+          return [k.ID_KONSUMEN, k.NAMA, k.EMAIL, k.NO_HP, k.BENGKEL_TERHUBUNG].join(' ').toLowerCase().includes(q);
+        });
+
+        const tbody = document.getElementById('konsumenTableBody');
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada data konsumen yang cocok.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map(k => {
+          const isAktif = k.STATUS === 'AKTIF';
+          const pairs = String(k.BENGKEL_TERHUBUNG || '').split(',').map(s => s.trim()).filter(Boolean);
+          const pairHtml = pairs.length
+            ? `<div class="pair-wrap">${pairs.map(id => `<span class="pair-chip">${esc(id)}${mapNama[id] ? ' · ' + esc(mapNama[id]) : ''}</span>`).join('')}</div>`
+            : '<span class="badge badge-warn">Belum Pairing</span>';
+          return `
+            <tr>
+              <td>
+                <span class="id-chip" data-copy="${esc(k.ID_KONSUMEN)}">${esc(k.ID_KONSUMEN)}</span>
+                <div class="sub-text">${esc(k.TGL_DAFTAR || '')}</div>
+              </td>
+              <td>
+                <strong>${esc(k.NAMA)}</strong>
+                <div class="sub-text">${esc(k.EMAIL)}</div>
+              </td>
+              <td>${esc(k.NO_HP || '-')}</td>
+              <td>${pairHtml}</td>
+              <td>${statusBadge(k.STATUS)}</td>
+              <td>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-secondary btn-sm" data-edit-ksm="${esc(k.ID_KONSUMEN)}">Edit / Pairing</button>
+                  <button class="btn ${isAktif ? 'btn-danger' : 'btn-success'} btn-sm" data-toggle-ksm="${esc(k.ID_KONSUMEN)}">${isAktif ? 'Blokir' : 'Aktifkan'}</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderFeedbackTable() {
+        const fSrc = document.getElementById('filterSumberFeedback').value;
+        const fSt = document.getElementById('filterStatusFeedback').value;
+        const list = db.umpanBalik.filter(u => {
+          if (fSrc !== 'ALL' && u.SUMBER_APP !== fSrc) return false;
+          if (fSt !== 'ALL' && u.STATUS_TIKET !== fSt) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById('feedbackTableBody');
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada laporan, saran, atau penilaian masuk.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map(u => {
+          const r = parseInt(u.RATING, 10) || 0;
+          const stars = r > 0 ? `<div class="stars">${'★'.repeat(Math.min(r, 5))}${'☆'.repeat(Math.max(0, 5 - r))}</div>` : '';
+          return `
+            <tr>
+              <td>
+                <span class="id-chip">${esc(u.ID_TIKET)}</span>
+                <div class="sub-text">${esc(u.WAKTU || '')}</div>
+              </td>
+              <td>
+                <span class="badge ${u.SUMBER_APP === 'KSM' ? 'badge-purple' : 'badge-info'}">${esc(u.SUMBER_APP)}</span>
+                <div style="margin-top:3px;"><strong>${esc(u.PENGIRIM_NAMA)}</strong></div>
+                <div class="sub-text">${esc(u.PENGIRIM_ID)} ${u.TARGET_BENGKEL && u.TARGET_BENGKEL !== '-' ? '→ ' + esc(u.TARGET_BENGKEL) : ''}</div>
+              </td>
+              <td>
+                <span class="pair-chip">${esc(u.KATEGORI)}</span>
+                ${stars}
+              </td>
+              <td style="max-width:360px;">
+                <div style="line-height:1.45;">${esc(u.PESAN)}</div>
+                ${u.BALASAN_DEVELOPER ? `<div class="silsilah-text" style="margin-top:6px; padding-top:5px; border-top:1px dashed rgba(148,163,184,0.25);"><b>Balasan Developer:</b> ${esc(u.BALASAN_DEVELOPER)}</div>` : ''}
+              </td>
+              <td>${statusBadge(u.STATUS_TIKET)}</td>
+              <td>
+                <button class="btn btn-primary btn-sm" data-balas-tiket="${esc(u.ID_TIKET)}">Balas / Solusi</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderLogs() {
+        const makeRows = items => {
+          if (!items.length) return '<tr><td colspan="4" class="empty-row">Belum ada aktivitas tercatat.</td></tr>';
+          return items.map(l => `
+            <tr>
+              <td style="white-space:nowrap; color:#94A3B8;">${esc(l.WAKTU)}</td>
+              <td><span class="pair-chip">${esc(l.AKSI)}</span></td>
+              <td><code>${esc(l.TARGET_ID)}</code></td>
+              <td>${esc(l.DETAIL)}</td>
+            </tr>
+          `).join('');
+        };
+        document.getElementById('overviewLogBody').innerHTML = makeRows(db.logs.slice(0, 8));
+        document.getElementById('fullLogBody').innerHTML = makeRows(db.logs);
+      }
+
+      /* ==================== MODALS & ACTIONS ==================== */
+      function openModal(id) { document.getElementById(id).classList.add('open'); }
+      function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+      function openAddKeyLinkModal() {
+        document.getElementById('fLinkTarget').value = '';
+        document.getElementById('fLinkExpHours').value = '48';
+        document.getElementById('newLinkResultBox').style.display = 'none';
+        openModal('modalAddKeyLink');
+      }
+
+      async function submitAddKeyLink() {
+        try {
+          const targetCatatan = document.getElementById('fLinkTarget').value.trim();
+          const jamExpired = parseInt(document.getElementById('fLinkExpHours').value, 10) || 48;
+          const res = await callGas('createLinkKunci', { targetCatatan, jamExpired });
+
+          document.getElementById('newLinkResultUrl').textContent = res.urlLengkap;
+          document.getElementById('btnCopyNewLink').onclick = () => copyText(res.urlLengkap, 'Link Kunci disalin');
+          const waMsg = encodeURIComponent('Halo, ini Link Kunci Undangan resmi untuk instalasi & registrasi aplikasi Key Store Manager (KSM). Khusus 1x pakai:\n\n' + res.urlLengkap);
+          document.getElementById('btnWaNewLink').href = 'https://wa.me/?text=' + waMsg;
+          document.getElementById('newLinkResultBox').style.display = 'block';
+
+          showToast(res.message);
+          await refreshData(true);
+        } catch (err) {
+          if (!err.authError) showToast('Gagal buat link: ' + err.message);
+        }
+      }
+
+      async function cancelLinkKunci(kode) {
+        if (!confirm('Batalkan Link Kunci ' + kode + '? Link tidak akan bisa dipakai lagi.')) return;
+        try {
+          const res = await callGas('cancelLinkKunci', { kode });
+          showToast(res.message);
+          await refreshData(true);
+        } catch (err) {
+          if (!err.authError) showToast('Gagal batal: ' + err.message);
+        }
+      }
+
+      function openAktivasiModal(idBengkel) {
+        const b = db.bengkel.find(x => x.ID_BENGKEL === idBengkel);
+        if (!b) return;
+        const perujuk = b.DISARANKAN_OLEH || 'DEVELOPER';
+        document.getElementById('fAktTargetId').value = b.ID_BENGKEL;
+        document.getElementById('fAktKonfirmasiId').value = '';
+        document.getElementById('fAktCatatan').value = '';
+        document.getElementById('fAktExpired').value = b.TGL_EXPIRED || '';
+        document.getElementById('fAktUrlGas').value = b.URL_GAS_BENGKEL || '';
+
+        document.getElementById('aktInfoBox').innerHTML = `
+          <div><b>Bengkel Pendaftar:</b> ${esc(b.NAMA_BENGKEL)} (Owner: ${esc(b.OWNER || '-')})</div>
+          <div><b>ID Key Terdaftar:</b> <code>${esc(b.ID_BENGKEL)}</code></div>
+          <div><b>Disarankan Oleh:</b> <code>${esc(perujuk)}</code> · Kode Link: <code>${esc(b.KODE_LINK || '-')}</code></div>
+          <div><b>Silsilah Setelah Aktif:</b> <code>${esc(b.ID_BENGKEL)} disarankan oleh ${esc(perujuk)}</code></div>
+        `;
+        openModal('modalAktivasi');
+      }
+
+      async function submitAktivasi() {
+        const idBengkel = document.getElementById('fAktTargetId').value.trim();
+        const konfirmasiIdKey = document.getElementById('fAktKonfirmasiId').value.trim();
+        const catatanVerifikasi = document.getElementById('fAktCatatan').value.trim();
+        const tglExpired = document.getElementById('fAktExpired').value.trim();
+        const urlGasBengkel = document.getElementById('fAktUrlGas').value.trim();
+
+        if (!konfirmasiIdKey) return showToast('Isi dulu kolom Konfirmasi ID Key Bengkel.');
+        try {
+          const res = await callGas('aktivasiBengkel', {
+            idBengkel, konfirmasiIdKey, catatanVerifikasi, tglExpired, urlGasBengkel
+          });
+          closeModal('modalAktivasi');
+          showToast(res.message);
+          await refreshData(true);
+        } catch (err) {
+          if (!err.authError) showToast('Aktivasi ditolak: ' + err.message);
+        }
+      }
+
+      async function tolakBengkel(idBengkel) {
+        const alasan = prompt('Masukkan alasan penolakan untuk ' + idBengkel + ' (Gmail diblokir permanen):', 'Tidak lolos verifikasi perujuk / bengkel tidak valid');
+        if (alasan === null) return;
+        try {
+          const res = await callGas('tolakBengkel', { idBengkel, alasan });
+          closeModal('modalAktivasi');
+          showToast(res.message);
+          await refreshData(true);
+        } catch (err) {
+          if (!err.authError) showToast('Gagal menolak: ' + err.message);
+        }
+      }
+
+      function openBengkelForm(id) {
+        const item = id ? db.bengkel.find(b => b.ID_BENGKEL === id) : null;
+        document.getElementById('fBklIsEdit').value = item ? '1' : '0';
+        document.getElementById('modalBengkelTitle').textContent = item ? ('Edit Bengkel — ' + item.ID_BENGKEL) : 'Input Bengkel Manual (Developer)';
+        const idEl = document.getElementById('fBklId');
+        idEl.value = item ? item.ID_BENGKEL : '';
+        idEl.readOnly = Boolean(item);
+
+        document.getElementById('fBklStatus').value = item ? item.STATUS : 'AKTIF';
+        document.getElementById('fBklNama').value = item ? item.NAMA_BENGKEL : '';
+        document.getElementById('fBklOwner').value = item ? item.OWNER : '';
+        document.getElementById('fBklWa').value = item ? item.NO_WA : '';
+        document.getElementById('fBklEmail').value = item ? (item.EMAIL || '') : '';
+        document.getElementById('fBklAlamat').value = item ? item.ALAMAT : '';
+        document.getElementById('fBklMaps').value = item ? (item.LINK_MAPS || '') : '';
+        document.getElementById('fBklExpired').value = item ? (item.TGL_EXPIRED || '') : '';
+        document.getElementById('fBklUrl').value = item ? item.URL_GAS_BENGKEL : '';
+        document.getElementById('fBklSilsilah').value = item ? (item.KETERANGAN_SILSILAH || '') : 'Otomatis: [ID_KEY] disarankan oleh DEVELOPER';
+        document.getElementById('fBklNotif').value = item ? (item.NOTIFIKASI_PUSAT || '') : '';
+        document.getElementById('fBklCatatan').value = item ? (item.CATATAN || '') : '';
+        openModal('modalBengkel');
+      }
+
+      async function submitBengkel() {
+        const payload = {
+          ID_BENGKEL: document.getElementById('fBklId').value.trim(),
+          STATUS: document.getElementById('fBklStatus').value,
+          NAMA_BENGKEL: document.getElementById('fBklNama').value.trim(),
+          OWNER: document.getElementById('fBklOwner').value.trim(),
+          NO_WA: document.getElementById('fBklWa').value.trim(),
+          EMAIL: document.getElementById('fBklEmail').value.trim().toLowerCase(),
+          ALAMAT: document.getElementById('fBklAlamat').value.trim(),
+          LINK_MAPS: document.getElementById('fBklMaps').value.trim(),
+          TGL_EXPIRED: document.getElementById('fBklExpired').value.trim(),
+          URL_GAS_BENGKEL: document.getElementById('fBklUrl').value.trim(),
+          NOTIFIKASI_PUSAT: document.getElementById('fBklNotif').value.trim(),
+          CATATAN: document.getElementById('fBklCatatan').value.trim()
+        };
+        if (!payload.NAMA_BENGKEL) return showToast('Nama bengkel wajib diisi.');
+        try {
+          const res = await callGas('saveBengkel', { payload });
+          closeModal('modalBengkel');
+          showToast(res.message);
+          await refreshData(true);
+        } catch (err) {
+          if (!err.authError) showToast('Gagal simpan: ' + err.message);
+        }
+      }
+
+      async function toggleBengkel(id) {
+        try {
+          const res = await callGas('toggleBengkel', { id });
+          showToast(`Status ${id} -> ${res.status}`);
+          await refreshData(true);
+        } catch (err) {
+          if (!err.authError) showToast('Gagal ubah status: ' + err.message);
+        }
+      }
+
+      function openKonsumenForm(id) {
+        const item = id ? db.konsumen.find(k => k.ID_KONSUMEN === id) : null;
+        document.getElementById('modalKonsumenTitle').textContent = item ? ('Edit & Pairing — ' + item.ID_KONSUMEN) : 'Tambah Konsumen Baru';
+        document.getElementById('fKsmId').value = item ? item.ID_KONSUMEN : '';
+        document.getElementById('fKsmStatus').value = item ? item.STATUS : 'AKTIF';
+        document.getElementById('fKsmNama').value = item ? item.NAMA : '';
+        document.getElementById('fKsmHp').value = item ? item.NO_HP : '';
+        document.getElementById('fKsmEmail').value = item ? item.EMAIL : '';
+        document.getElementById('fKsmCatatan').value = item ? item.CATATAN : '';
+
+        const selected = item ? String(item.BENGKEL_TERHUBUNG || '').split(',').map(s => s.trim()) : [];
+        const wrap = document.getElementById('fKsmBengkelChecks');
+        const aktifBkl = db.bengkel.filter(b => b.STATUS !== 'DITOLAK');
+        wrap.innerHTML = aktifBkl.length
+          ? aktifBkl.map(b => `
+              <label class="check-item">
+                <input type="checkbox" value="${esc(b.ID_BENGKEL)}" ${selected.includes(b.ID_BENGKEL) ? 'checked' : ''}>
+                <span><b>${esc(b.ID_BENGKEL)}</b> · ${esc(b.NAMA_BENGKEL)}</span>
+              </label>
+            `).join('')
+          : '<div class="sub-text">Belum ada bengkel terdaftar.</div>';
+        openModal('modalKonsumen');
+      }
+
+      async function submitKonsumen() {
+        const checked = Array.from(document.querySelectorAll('#fKsmBengkelChecks input:checked')).map(el => el.value);
+        const payload = {
+          ID_KONSUMEN: document.getElementById('fKsmId').value.trim(),
+          STATUS: document.getElementById('fKsmStatus').value,
+          NAMA: document.getElementById('fKsmNama').value.trim(),
+          NO_HP: document.getElementById('fKsmHp').value.trim(),
+          EMAIL: document.getElementById('fKsmEmail').value.trim().toLowerCase(),
+          BENGKEL_TERHUBUNG: checked.join(', '),
+          CATATAN: document.getElementById('fKsmCatatan').value.trim()
+        };
+        if (!payload.NAMA || !payload.EMAIL) return showToast('Nama dan Email Gmail wajib diisi.');
+        try {
+          const res = await callGas('saveKonsumen', { payload });
+          closeModal('modalKonsumen');
+          showToast(res.message);
+          await refreshData(true);
+        } catch (err) {
+          if (!err.authError) showToast('Gagal simpan: ' + err.message);
+        }
+      }
+
+      async function toggleKonsumen(id) {
+        try {
+          const res = await callGas('toggleKonsumen', { id });
+          showToast(`Status ${id} -> ${res.status}`);
+          await refreshData(true);
+        } catch (err) {
+          if (!err.authError) showToast('Gagal ubah status: ' + err.message);
+        }
+      }
+
+      function openBalasModal(idTiket) {
+        const u = db.umpanBalik.find(x => x.ID_TIKET === idTiket);
+        if (!u) return;
+        document.getElementById('fBalasTiketId').value = u.ID_TIKET;
+        document.getElementById('fBalasStatus').value = u.STATUS_TIKET === 'SELESAI' ? 'SELESAI' : 'DIBALAS';
+        document.getElementById('fBalasTeks').value = u.BALASAN_DEVELOPER || '';
+        document.getElementById('balasInfoBox').innerHTML = `
+          <div><b>Tiket:</b> <code>${esc(u.ID_TIKET)}</code> · Sumber: <b>${esc(u.SUMBER_APP)}</b> · Kategori: ${esc(u.KATEGORI)}</div>
+          <div><b>Pengirim:</b> ${esc(u.PENGIRIM_NAMA)} (<code>${esc(u.PENGIRIM_ID)}</code>)</div>
+          <div style="margin-top:6px;"><b>Pesan:</b> ${esc(u.PESAN)}</div>
+        `;
+        openModal('modalBalas');
+      }
+
+      async function submitBalas() {
+        const idTiket = document.getElementById('fBalasTiketId').value.trim();
+        const balasan = document.getElementById('fBalasTeks').value.trim();
+        const statusTiket = document.getElementById('fBalasStatus').value;
+        if (!balasan) return showToast('Isi balasan/solusi wajib diisi.');
+        try {
+          const res = await callGas('balasUmpanBalik', { idTiket, balasan, statusTiket });
+          closeModal('modalBalas');
+          showToast(res.message);
+          await refreshData(true);
+        } catch (err) {
+          if (!err.authError) showToast('Gagal kirim balasan: ' + err.message);
+        }
+      }
+
+      function openNotifModal() {
+        const sel = document.getElementById('fNotifTarget');
+        let html = '<option value="ALL">SEMUA BENGKEL AKTIF (Broadcast)</option>';
+        db.bengkel.filter(b => b.STATUS === 'AKTIF').forEach(b => {
+          html += `<option value="${esc(b.ID_BENGKEL)}">${esc(b.ID_BENGKEL)} — ${esc(b.NAMA_BENGKEL)}</option>`;
+        });
+        sel.innerHTML = html;
+        document.getElementById('fNotifPesan').value = '';
+        openModal('modalNotif');
+      }
+
+      async function submitNotif() {
+        const target = document.getElementById('fNotifTarget').value;
+        const pesan = document.getElementById('fNotifPesan').value.trim();
+        try {
+          const res = await callGas('kirimNotifikasiBengkel', { target, pesan });
+          closeModal('modalNotif');
+          showToast(res.message);
+          await refreshData(true);
+        } catch (err) {
+          if (!err.authError) showToast('Gagal kirim notifikasi: ' + err.message);
+        }
+      }
+
+      /* ==================== NAVIGASI & EVENTS ==================== */
+      function switchView(viewName) {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.view === viewName);
+        });
+        document.querySelectorAll('.view-panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'view-' + viewName);
+        });
+        const meta = VIEW_META[viewName] || ['Admin Pusat', ''];
+        document.getElementById('pageTitle').textContent = meta[0];
+        document.getElementById('pageSub').textContent = meta[1];
+      }
+
+      // Login screen events
+      document.getElementById('btnSaveLoginSetup').addEventListener('click', function () {
+        const url = document.getElementById('loginCfgUrl').value.trim();
+        const cid = document.getElementById('loginCfgClientId').value.trim();
+        const dev = document.getElementById('loginCfgDevice').value.trim() || 'PC Admin';
+        if (!url || !url.includes('/exec')) {
+          return setLoginMessage('URL Web App tidak valid (wajib berakhiran /exec).', 'err');
+        }
+        if (!cid || !cid.includes('.apps.googleusercontent.com')) {
+          return setLoginMessage('Google Client ID tidak valid (wajib berakhiran .apps.googleusercontent.com).', 'err');
+        }
+        config.gasUrl = url;
+        config.clientId = cid;
+        config.deviceLabel = dev;
+        saveConfig();
+        showLoginGate('Pengaturan disimpan di PC ini. Silakan klik tombol Login dengan Google.', false);
+      });
+
+      document.getElementById('btnToggleLoginSetup').addEventListener('click', function () {
+        const box = document.getElementById('loginSetupBox');
+        box.style.display = (box.style.display === 'none') ? 'block' : 'none';
+      });
+
+      // Dashboard nav & modals
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+      document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.jump)));
+      document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
+
+      document.getElementById('btnRefreshData').addEventListener('click', () => refreshData(false));
+      document.getElementById('btnLogoutSide').addEventListener('click', logoutNow);
+      document.getElementById('btnLogoutTop').addEventListener('click', logoutNow);
+      document.getElementById('btnLogoutSettings').addEventListener('click', logoutNow);
+
+      document.getElementById('btnOpenAddKeyLink').addEventListener('click', openAddKeyLinkModal);
+      document.getElementById('btnAddKeyLink2').addEventListener('click', openAddKeyLinkModal);
+      document.getElementById('btnSubmitAddKeyLink').addEventListener('click', submitAddKeyLink);
+
+      document.getElementById('btnSubmitAktivasi').addEventListener('click', submitAktivasi);
+      document.getElementById('btnTolakDariModal').addEventListener('click', () => {
+        tolakBengkel(document.getElementById('fAktTargetId').value.trim());
+      });
+
+      document.getElementById('btnAddBengkel').addEventListener('click', () => openBengkelForm(null));
+      document.getElementById('btnSubmitBengkel').addEventListener('click', submitBengkel);
+
+      document.getElementById('btnAddKonsumen').addEventListener('click', () => openKonsumenForm(null));
+      document.getElementById('btnSubmitKonsumen').addEventListener('click', submitKonsumen);
+
+      document.getElementById('btnSubmitBalas').addEventListener('click', submitBalas);
+      document.getElementById('btnOpenNotifModal').addEventListener('click', openNotifModal);
+      document.getElementById('btnSubmitNotif').addEventListener('click', submitNotif);
+
+      document.getElementById('filterStatusLink').addEventListener('change', renderLinkKunciTable);
+      document.getElementById('searchBengkel').addEventListener('input', renderBengkelTable);
+      document.getElementById('filterStatusBengkel').addEventListener('change', renderBengkelTable);
+      document.getElementById('searchKonsumen').addEventListener('input', renderKonsumenTable);
+      document.getElementById('filterBengkelKonsumen').addEventListener('change', renderKonsumenTable);
+      document.getElementById('filterSumberFeedback').addEventListener('change', renderFeedbackTable);
+      document.getElementById('filterStatusFeedback').addEventListener('change', renderFeedbackTable);
+
+      document.body.addEventListener('click', function (e) {
+        const copyEl = e.target.closest('[data-copy]');
+        if (copyEl) return copyText(copyEl.dataset.copy);
+
+        const openAkt = e.target.closest('[data-open-akt]');
+        if (openAkt) return openAktivasiModal(openAkt.dataset.openAkt);
+
+        const tolakEl = e.target.closest('[data-tolak-bkl]');
+        if (tolakEl) return tolakBengkel(tolakEl.dataset.tolakBkl);
+
+        const cancelLink = e.target.closest('[data-cancel-link]');
+        if (cancelLink) return cancelLinkKunci(cancelLink.dataset.cancelLink);
+
+        const editBkl = e.target.closest('[data-edit-bkl]');
+        if (editBkl) return openBengkelForm(editBkl.dataset.editBkl);
+
+        const togBkl = e.target.closest('[data-toggle-bkl]');
+        if (togBkl) return toggleBengkel(togBkl.dataset.toggleBkl);
+
+        const editKsm = e.target.closest('[data-edit-ksm]');
+        if (editKsm) return openKonsumenForm(editKsm.dataset.editKsm);
+
+        const togKsm = e.target.closest('[data-toggle-ksm]');
+        if (togKsm) return toggleKonsumen(togKsm.dataset.toggleKsm);
+
+        const balasEl = e.target.closest('[data-balas-tiket]');
+        if (balasEl) return openBalasModal(balasEl.dataset.balasTiket);
+      });
+
+      document.getElementById('btnSaveConfig').addEventListener('click', function () {
+        config.gasUrl = document.getElementById('cfgGasUrl').value.trim();
+        config.clientId = document.getElementById('cfgClientId').value.trim();
+        config.deviceLabel = document.getElementById('cfgDeviceLabel').value.trim() || 'PC Admin';
+        config.autoPoll = document.getElementById('cfgAutoPoll').value;
+        saveConfig();
+        updateProfileUI();
+        setupPolling();
+        showToast('Pengaturan perangkat disimpan.');
+      });
+
+      document.getElementById('btnTestInitGas').addEventListener('click', async function () {
+        try {
+          const res = await callGas('init');
+          showToast(res.message || 'Koneksi v2.1 OK!');
+        } catch (err) {
+          if (!err.authError) showToast('Tes gagal: ' + err.message);
+        }
+      });
+
+      /* ==================== STARTUP ==================== */
+      if (config.gasUrl && config.clientId && session && session.token) {
+        showDashboard();
+        refreshData(false);
+      } else {
+        showLoginGate('', false);
+      }
+    })();
+  </script>
+</body>
+</html>
