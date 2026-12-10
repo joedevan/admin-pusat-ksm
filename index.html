@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Pusat Developer v2.2 — KSM_KMK</title>
+  <title>Admin Pusat Developer v2.4 — KSM_KMK</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B192C'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%2338BDF8' stroke-width='4'/%3E%3Cpath d='M32 11 L50 18 V32 C50 44 42 51 32 55 C22 51 14 44 14 32 V18 Z' fill='%2310233D' stroke='%2338BDF8' stroke-width='3'/%3E%3Ccircle cx='32' cy='26' r='6' fill='none' stroke='%23FBBF24' stroke-width='4.5'/%3E%3Cpath d='M32 32 V46 M32 39 H39 M32 44 H37' stroke='%23FBBF24' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <meta name="theme-color" content="#07111F">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -290,6 +290,51 @@
 
     .act-group { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
 
+    /* LOGO BENGKEL THUMBNAIL */
+    .bkl-row-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .bkl-logo-thumb {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      object-fit: cover;
+      background: #081526;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .bkl-logo-queue {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #081526;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .bkl-logo-picker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .bkl-logo-picker img {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #0B192C;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+    }
+
     /* LAMPU STATUS ONLINE / OFFLINE */
     .online-pill {
       display: inline-flex;
@@ -322,9 +367,7 @@
       box-shadow: 0 0 8px #22C55E, 0 0 3px #BBF7D0;
       animation: lampPulse 1.8s ease-in-out infinite;
     }
-    .lamp.off {
-      background: #475569;
-    }
+    .lamp.off { background: #475569; }
     @keyframes lampPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.6; transform: scale(0.9); }
@@ -466,7 +509,7 @@
     /* PENDING QUEUE CARDS */
     .queue-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
       gap: 12px;
       padding: 14px;
     }
@@ -596,7 +639,7 @@
     <div class="login-card">
       <div class="login-head">
         <span class="brand-tag">MASTER DEVELOPER KSM_KMK</span>
-        <div class="login-title"><span>Admin</span> Pusat PC <small style="font-size:12px;color:#7DD3FC;">v2.2</small></div>
+        <div class="login-title"><span>Admin</span> Pusat PC <small style="font-size:12px;color:#7DD3FC;">v2.4</small></div>
         <div class="login-desc">Akses khusus Gmail Developer resmi. Data tidak dimuat sebelum identitas Google diverifikasi server pusat.</div>
       </div>
 
@@ -640,7 +683,7 @@
     <aside class="sidebar">
       <div class="brand-head">
         <span class="brand-tag">MASTER DEVELOPER</span>
-        <div class="brand-title"><span>Admin</span> Pusat <small style="font-size:11px;color:#7DD3FC;">v2.2</small></div>
+        <div class="brand-title"><span>Admin</span> Pusat <small style="font-size:11px;color:#7DD3FC;">v2.4</small></div>
         <div class="brand-sub">Backend_pusat_KSM_KMK</div>
       </div>
 
@@ -693,7 +736,7 @@
       <header class="topbar">
         <div>
           <h1 id="pageTitle">Ringkasan Pusat</h1>
-          <div class="topbar-sub" id="pageSub">Kontrol Live Database Pusat_KSM_KMK_Developer (v2.2)</div>
+          <div class="topbar-sub" id="pageSub">Kontrol Live Database Pusat_KSM_KMK_Developer (v2.4)</div>
         </div>
         <div class="topbar-actions">
           <button class="btn btn-amber" id="btnOpenNotifModal">Notifikasi</button>
@@ -825,7 +868,7 @@
                 <thead>
                   <tr>
                     <th>ID Key &amp; Online</th>
-                    <th>Bengkel &amp; Kontak</th>
+                    <th>Bengkel, Logo &amp; Kontak</th>
                     <th>Silsilah</th>
                     <th>Status &amp; Masa Aktif</th>
                     <th>Aksi</th>
@@ -936,7 +979,7 @@
             <div style="padding: 18px;">
               <div class="mapping-box">
                 <div><b>Keamanan:</b> <code>Google OAuth 2.0</code> (Khusus 1 Gmail Developer)</div>
-                <div><b>Backend:</b> <code>Backend_pusat_KSM_KMK</code> &rarr; <code>Backend_code.gs</code> (v2.2)</div>
+                <div><b>Backend:</b> <code>Backend_pusat_KSM_KMK</code> &rarr; <code>Backend_code.gs</code> (v2.4)</div>
                 <div><b>Status Online:</b> Lampu hijau menyala jika bengkel aktif dalam 3 menit terakhir.</div>
               </div>
 
@@ -1061,6 +1104,21 @@
       </div>
       <div class="modal-body">
         <div class="form-grid">
+          <div class="form-group full">
+            <label>Logo Bengkel</label>
+            <div class="bkl-logo-picker">
+              <img id="fBklLogoPreview" alt="Logo Bengkel">
+              <div style="flex:1; min-width:0;">
+                <input type="file" id="fBklLogoFile" accept="image/*" style="display:none;">
+                <div class="act-group">
+                  <button type="button" class="btn btn-secondary btn-xs" id="btnPickBklLogo">Pilih / Ganti Logo</button>
+                  <button type="button" class="btn btn-danger btn-xs" id="btnClearBklLogo">Hapus Logo</button>
+                </div>
+                <div class="sub-text" id="fBklLogoHint">Otomatis 256×256 px &amp; disimpan ke folder Drive bengkel.</div>
+              </div>
+            </div>
+            <input type="hidden" id="fBklLogoUrl">
+          </div>
           <div class="form-group">
             <label>ID Key Bengkel (Kosong = Auto)</label>
             <input type="text" class="input" id="fBklId" placeholder="Otomatis dari Nama Bengkel">
@@ -1234,12 +1292,26 @@
     </div>
   </div>
 
+  <!-- MODAL 7: PRATINJAU LOGO BESAR -->
+  <div class="modal-backdrop" id="modalLogoPreview">
+    <div class="modal-box" style="max-width:340px;">
+      <div class="modal-head">
+        <strong id="logoPreviewTitle">Logo Bengkel</strong>
+        <button class="btn btn-secondary btn-xs" data-close="modalLogoPreview">Tutup</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <img id="logoPreviewImg" alt="Logo" style="width:240px; height:240px; object-fit:cover; border-radius:14px; border:1px solid rgba(56,189,248,0.4); background:#081526;">
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
     (function () {
       const STORAGE_CFG  = 'dev_pusat_ksm_kmk_cfg_v21';
       const STORAGE_SESS = 'dev_pusat_ksm_kmk_sess_v21';
+      const DEFAULT_BKL_LOGO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B192C'/%3E%3Cpath d='M18 44V26l14-10 14 10v18H18z' fill='none' stroke='%2338BDF8' stroke-width='3' stroke-linejoin='round'/%3E%3Crect x='27' y='32' width='10' height='12' rx='2' fill='%2338BDF8' opacity='0.45'/%3E%3C/svg%3E";
 
       let config = loadConfig();
       let session = loadSession();
@@ -1249,11 +1321,12 @@
       let lastPendingCount = null;
       let pollTimer = null;
       let gisRetryTimer = null;
+      let pendingUploadLogoBase64 = '';
 
       const VIEW_META = {
-        overview: ['Ringkasan Pusat', 'Kontrol Live Database Pusat_KSM_KMK_Developer (v2.2)'],
-        invites:  ['Link Kunci & Antrean', 'Terbitkan Link Kunci, kontrol Aktif/Nonaktif, hapus, dan verifikasi PENDING'],
-        bengkel:  ['Master Bengkel', 'Pantau status Online/Offline, kontrol akses aplikasi, dan kelola data bengkel'],
+        overview: ['Ringkasan Pusat', 'Kontrol Live Database Pusat_KSM_KMK_Developer (v2.4)'],
+        invites:  ['Link Kunci & Antrean', 'Terbitkan Link Kunci, kontrol Aktif/Nonaktif, sapu bersih, dan verifikasi PENDING'],
+        bengkel:  ['Master Bengkel', 'Pantau logo, status Online/Offline, kontrol akses aplikasi, dan kelola data bengkel'],
         konsumen: ['Master Konsumen', 'Kelola ID Konsumen global dan pairing ke bengkel mitra'],
         feedback: ['Laporan & Rating', 'Kritik, saran, laporan masalah, dan penilaian dari KSM & KMK'],
         logs:     ['Log Aktivitas', 'Rekam jejak seluruh perubahan sistem'],
@@ -1404,7 +1477,7 @@
         const text = await res.text();
         let json;
         try { json = JSON.parse(text); } catch (err) {
-          throw new Error('Respon server bukan JSON valid. Pastikan Deployment v2.2 aktif.');
+          throw new Error('Respon server bukan JSON valid. Pastikan Deployment v2.4 aktif.');
         }
         if (!json.ok) {
           const errObj = new Error(json.error || 'Terjadi kesalahan di server pusat.');
@@ -1447,7 +1520,7 @@
             updateProfileUI();
           }
 
-          setConnState(true, 'Live v' + (res.version || '2.2'));
+          setConnState(true, 'Live v' + (res.version || '2.4'));
           document.getElementById('syncMeta').textContent =
             'Sinkron: ' + shortTimeNow() + (config.autoPoll === 'ON' ? ' (Auto 30d)' : '');
 
@@ -1486,6 +1559,12 @@
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
+      }
+
+      function safeLogoSrc(url) {
+        const s = String(url || '').trim();
+        if (/^https?:\/\/.+/i.test(s) || s.indexOf('data:image/') === 0) return s;
+        return DEFAULT_BKL_LOGO;
       }
 
       function shortTimeNow() {
@@ -1529,7 +1608,7 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
       }
 
       function copyText(text, label) {
@@ -1573,6 +1652,35 @@
             ${isOn ? 'Online' : 'Offline'}
           </span>
         `;
+      }
+
+      function processLogoFilePc(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Gagal membaca gambar.'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Format gambar tidak valid.'));
+            img.onload = () => {
+              const size = 256;
+              const canvas = document.createElement('canvas');
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#0B192C';
+              ctx.fillRect(0, 0, size, size);
+              const minSide = Math.min(img.width, img.height);
+              const sx = (img.width - minSide) / 2;
+              const sy = (img.height - minSide) / 2;
+              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+              const kb = Math.max(1, Math.round((dataUrl.length * 3 / 4) / 1024));
+              resolve({ dataUrl, kb });
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
       }
 
       /* ==================== RENDER ==================== */
@@ -1650,6 +1758,7 @@
         wrap.innerHTML = `<div class="queue-grid">${list.map(b => {
           const perujukId = b.DISARANKAN_OLEH || 'DEVELOPER';
           const perujukObj = mapBkl[perujukId];
+          const logoSrc = safeLogoSrc(b.LOGO_BENGKEL);
           let refInfoHtml = '';
           if (perujukId === 'DEVELOPER') {
             refInfoHtml = `<b>Perujuk:</b> DEVELOPER (Kode: <code>${esc(b.KODE_LINK || '-')}</code>)`;
@@ -1667,17 +1776,20 @@
           const waPendaftar = formatWaNumber(b.NO_WA);
           return `
             <div class="queue-card">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-                <div>
-                  <strong style="font-size:14px;">${esc(b.NAMA_BENGKEL)}</strong>
-                  <div class="sub-text">Owner: ${esc(b.OWNER || '-')} · ${esc(fmtDateShort(b.TGL_DAFTAR))}</div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="bkl-row-head" style="min-width:0; flex:1;">
+                  <img class="bkl-logo-queue" src="${esc(logoSrc)}" alt="Logo" data-preview-logo="${esc(logoSrc)}" data-preview-title="${esc(b.NAMA_BENGKEL)}" onerror="this.src='${DEFAULT_BKL_LOGO}'">
+                  <div style="min-width:0;">
+                    <strong style="font-size:14px;">${esc(b.NAMA_BENGKEL)}</strong>
+                    <div class="sub-text">Owner: ${esc(b.OWNER || '-')} · ${esc(fmtDateShort(b.TGL_DAFTAR))}</div>
+                  </div>
                 </div>
                 <span class="id-chip" data-copy="${esc(b.ID_BENGKEL)}" title="Salin ID Key">${esc(b.ID_BENGKEL)}</span>
               </div>
               <div class="sub-text" style="color:#CBD5E1;">
                 Gmail: ${esc(b.EMAIL || '-')} · WA: ${esc(b.NO_WA || '-')}<br>
                 Alamat: ${esc(b.ALAMAT || '-')}
-                ${b.LINK_MAPS ? ` · <a href="${esc(b.LINK_MAPS)}" target="_blank" rel="noopener" style="color:#7DD3FC;">Maps</a>` : ''}
+                ${b.LINK_MAPS ? ` · <a href="${esc(b.LINK_MAPS)}" target="_blank" rel="noopener" style="color:#7DD3FC;">Buka Maps</a>` : ''}
               </div>
               <div class="queue-ref-box">${refInfoHtml}</div>
               <div class="act-group">
@@ -1777,6 +1889,7 @@
           const linkKmk = baseUrlKmk + '?b=' + encodeURIComponent(b.ID_BENGKEL);
           const linkRefKsm = baseUrlKsm + '?ref=' + encodeURIComponent(b.ID_BENGKEL);
           const lastSeenStr = b.LAST_SEEN ? fmtDateShort(b.LAST_SEEN) : 'Belum pernah';
+          const logoSrc = safeLogoSrc(b.LOGO_BENGKEL);
 
           return `
             <tr>
@@ -1788,9 +1901,17 @@
                 </div>
               </td>
               <td>
-                <strong>${esc(b.NAMA_BENGKEL)}</strong>
-                <div class="sub-text">${esc(b.OWNER || '-')} · ${esc(b.NO_WA || '-')}</div>
-                <div class="sub-text">${esc(b.EMAIL || '-')}</div>
+                <div class="bkl-row-head">
+                  <img class="bkl-logo-thumb" src="${esc(logoSrc)}" alt="Logo" title="Klik untuk perbesar logo" data-preview-logo="${esc(logoSrc)}" data-preview-title="${esc(b.NAMA_BENGKEL)}" onerror="this.src='${DEFAULT_BKL_LOGO}'">
+                  <div style="min-width:0;">
+                    <strong>${esc(b.NAMA_BENGKEL)}</strong>
+                    <div class="sub-text">${esc(b.OWNER || '-')} · ${esc(b.NO_WA || '-')}</div>
+                    <div class="sub-text">
+                      ${esc(b.EMAIL || '-')}
+                      ${b.LINK_MAPS ? ` · <a href="${esc(b.LINK_MAPS)}" target="_blank" rel="noopener" style="color:#7DD3FC;">Maps</a>` : ''}
+                    </div>
+                  </div>
+                </div>
               </td>
               <td>
                 <span class="badge badge-purple">${esc(b.DISARANKAN_OLEH || 'DEVELOPER')}</span>
@@ -1943,6 +2064,14 @@
       function openModal(id) { document.getElementById(id).classList.add('open'); }
       function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
+      function openLogoPreview(src, title) {
+        document.getElementById('logoPreviewTitle').textContent = title || 'Logo Bengkel';
+        const img = document.getElementById('logoPreviewImg');
+        img.src = safeLogoSrc(src);
+        img.onerror = () => { img.src = DEFAULT_BKL_LOGO; };
+        openModal('modalLogoPreview');
+      }
+
       function openAddKeyLinkModal() {
         document.getElementById('fLinkTarget').value = '';
         document.getElementById('fLinkExpHours').value = '48';
@@ -1986,7 +2115,12 @@
       }
 
       async function deleteLinkKunci(kode) {
-        if (!confirm('Hapus permanen Link Kunci ' + kode + ' dari database?')) return;
+        const l = db.linkKunci.find(x => x.KODE_KUNCI === kode);
+        const idBkl = l && l.ID_BENGKEL_TERDAFTAR ? l.ID_BENGKEL_TERDAFTAR : '';
+        const msg = idBkl
+          ? `Hapus SAMPAI AKAR Link ${kode} beserta bengkel ${idBkl}? (Master, Registry, folder Drive DB, Foto Nota, dan Logo akan dihapus)`
+          : `Hapus permanen Link Kunci ${kode} dari database?`;
+        if (!confirm(msg)) return;
         try {
           const res = await callGas('deleteLinkKunci', { kode });
           showToast(res.message);
@@ -2000,6 +2134,7 @@
         const b = db.bengkel.find(x => x.ID_BENGKEL === idBengkel);
         if (!b) return;
         const perujuk = b.DISARANKAN_OLEH || 'DEVELOPER';
+        const logoSrc = safeLogoSrc(b.LOGO_BENGKEL);
         document.getElementById('fAktTargetId').value = b.ID_BENGKEL;
         document.getElementById('fAktKonfirmasiId').value = '';
         document.getElementById('fAktCatatan').value = '';
@@ -2007,9 +2142,14 @@
         document.getElementById('fAktUrlGas').value = b.URL_GAS_BENGKEL || '';
 
         document.getElementById('aktInfoBox').innerHTML = `
-          <div><b>Bengkel:</b> ${esc(b.NAMA_BENGKEL)} (Owner: ${esc(b.OWNER || '-')})</div>
-          <div><b>ID Key:</b> <code>${esc(b.ID_BENGKEL)}</code></div>
-          <div><b>Perujuk:</b> <code>${esc(perujuk)}</code> · Kode: <code>${esc(b.KODE_LINK || '-')}</code></div>
+          <div class="bkl-row-head" style="align-items:center;">
+            <img class="bkl-logo-queue" src="${esc(logoSrc)}" alt="Logo" data-preview-logo="${esc(logoSrc)}" data-preview-title="${esc(b.NAMA_BENGKEL)}" onerror="this.src='${DEFAULT_BKL_LOGO}'">
+            <div>
+              <div><b>Bengkel:</b> ${esc(b.NAMA_BENGKEL)} (Owner: ${esc(b.OWNER || '-')})</div>
+              <div><b>ID Key:</b> <code>${esc(b.ID_BENGKEL)}</code></div>
+              <div><b>Perujuk:</b> <code>${esc(perujuk)}</code> · Kode: <code>${esc(b.KODE_LINK || '-')}</code></div>
+            </div>
+          </div>
         `;
         openModal('modalAktivasi');
       }
@@ -2049,11 +2189,23 @@
 
       function openBengkelForm(id) {
         const item = id ? db.bengkel.find(b => b.ID_BENGKEL === id) : null;
+        pendingUploadLogoBase64 = '';
+        document.getElementById('fBklLogoFile').value = '';
         document.getElementById('fBklIsEdit').value = item ? '1' : '0';
         document.getElementById('modalBengkelTitle').textContent = item ? ('Edit Bengkel — ' + item.ID_BENGKEL) : 'Input Bengkel Manual';
+
         const idEl = document.getElementById('fBklId');
         idEl.value = item ? item.ID_BENGKEL : '';
         idEl.readOnly = Boolean(item);
+
+        const existingLogo = item ? (item.LOGO_BENGKEL || '') : '';
+        document.getElementById('fBklLogoUrl').value = existingLogo;
+        const prevImg = document.getElementById('fBklLogoPreview');
+        prevImg.src = safeLogoSrc(existingLogo);
+        prevImg.onerror = () => { prevImg.src = DEFAULT_BKL_LOGO; };
+        document.getElementById('fBklLogoHint').textContent = existingLogo
+          ? 'Logo terpasang. Klik Pilih / Ganti Logo untuk mengubah.'
+          : 'Belum ada logo. Klik Pilih / Ganti Logo untuk mengunggah.';
 
         document.getElementById('fBklStatus').value = item ? item.STATUS : 'AKTIF';
         document.getElementById('fBklNama').value = item ? item.NAMA_BENGKEL : '';
@@ -2083,11 +2235,14 @@
           TGL_EXPIRED: document.getElementById('fBklExpired').value.trim(),
           URL_GAS_BENGKEL: document.getElementById('fBklUrl').value.trim(),
           NOTIFIKASI_PUSAT: document.getElementById('fBklNotif').value.trim(),
-          CATATAN: document.getElementById('fBklCatatan').value.trim()
+          CATATAN: document.getElementById('fBklCatatan').value.trim(),
+          LOGO_BENGKEL: document.getElementById('fBklLogoUrl').value.trim(),
+          LOGO_BASE64: pendingUploadLogoBase64
         };
         if (!payload.NAMA_BENGKEL) return showToast('Nama bengkel wajib diisi.');
         try {
           const res = await callGas('saveBengkel', { payload });
+          pendingUploadLogoBase64 = '';
           closeModal('modalBengkel');
           showToast(res.message);
           await refreshData(true);
@@ -2113,7 +2268,7 @@
       }
 
       async function deleteBengkel(id) {
-        if (!confirm('Hapus permanen data bengkel ' + id + ' dari MASTER_BENGKEL?')) return;
+        if (!confirm('Hapus SAMPAI AKAR bengkel ' + id + '? (Master, Link Kunci, Registry, folder Drive DB, Foto Nota, & Logo akan dibersihkan)')) return;
         try {
           const res = await callGas('deleteBengkel', { id });
           showToast(res.message);
@@ -2270,6 +2425,32 @@
         box.style.display = (box.style.display === 'none') ? 'block' : 'none';
       });
 
+      // Pemilih Logo di Modal Bengkel
+      document.getElementById('btnPickBklLogo').addEventListener('click', () => {
+        document.getElementById('fBklLogoFile').click();
+      });
+
+      document.getElementById('btnClearBklLogo').addEventListener('click', () => {
+        pendingUploadLogoBase64 = '';
+        document.getElementById('fBklLogoFile').value = '';
+        document.getElementById('fBklLogoUrl').value = '';
+        document.getElementById('fBklLogoPreview').src = DEFAULT_BKL_LOGO;
+        document.getElementById('fBklLogoHint').textContent = 'Logo dikosongkan. Klik Simpan Data untuk menerapkan.';
+      });
+
+      document.getElementById('fBklLogoFile').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const res = await processLogoFilePc(file);
+          pendingUploadLogoBase64 = res.dataUrl;
+          document.getElementById('fBklLogoPreview').src = res.dataUrl;
+          document.getElementById('fBklLogoHint').textContent = `Logo baru siap diunggah (${res.kb} KB • 256×256 px).`;
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
       document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
       document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.jump)));
       document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
@@ -2305,6 +2486,9 @@
       document.getElementById('filterStatusFeedback').addEventListener('change', renderFeedbackTable);
 
       document.body.addEventListener('click', function (e) {
+        const prevLogo = e.target.closest('[data-preview-logo]');
+        if (prevLogo) return openLogoPreview(prevLogo.dataset.previewLogo, prevLogo.dataset.previewTitle);
+
         const copyEl = e.target.closest('[data-copy]');
         if (copyEl) return copyText(copyEl.dataset.copy);
 
@@ -2356,7 +2540,7 @@
       document.getElementById('btnTestInitGas').addEventListener('click', async function () {
         try {
           const res = await callGas('init');
-          showToast(res.message || 'Koneksi v2.2 OK!');
+          showToast(res.message || 'Koneksi v2.4 OK!');
         } catch (err) {
           if (!err.authError) showToast('Tes gagal: ' + err.message);
         }
