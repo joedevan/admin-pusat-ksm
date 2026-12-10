@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Pusat Developer v2.1 — KSM_KMK</title>
+  <title>Admin Pusat Developer v2.2 — KSM_KMK</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B192C'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%2338BDF8' stroke-width='4'/%3E%3Cpath d='M32 11 L50 18 V32 C50 44 42 51 32 55 C22 51 14 44 14 32 V18 Z' fill='%2310233D' stroke='%2338BDF8' stroke-width='3'/%3E%3Ccircle cx='32' cy='26' r='6' fill='none' stroke='%23FBBF24' stroke-width='4.5'/%3E%3Cpath d='M32 32 V46 M32 39 H39 M32 44 H37' stroke='%23FBBF24' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <meta name="theme-color" content="#07111F">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -13,7 +13,7 @@
       --bg-side: #0B192C;
       --bg-card: #10233D;
       --bg-input: #081526;
-      --border: rgba(148, 163, 184, 0.2);
+      --border: rgba(148, 163, 184, 0.18);
       --accent: #38BDF8;
       --accent-dark: #0284C7;
       --green: #22C55E;
@@ -37,7 +37,6 @@
       min-height: 100vh;
     }
 
-    /* LOADING BAR */
     .loading-bar {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -48,13 +47,13 @@
     }
     .loading-bar.active { display: block; }
 
-    /* ==================== LAYAR LOGIN GERBANG ==================== */
+    /* ==================== LAYAR LOGIN ==================== */
     .login-screen {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
       background:
         radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 45%),
         radial-gradient(circle at 80% 80%, rgba(34, 197, 94, 0.08), transparent 45%),
@@ -64,25 +63,25 @@
 
     .login-card {
       width: 100%;
-      max-width: 470px;
+      max-width: 450px;
       background: var(--bg-side);
       border: 1px solid rgba(56, 189, 248, 0.32);
-      border-radius: 18px;
-      padding: 28px 26px;
+      border-radius: 16px;
+      padding: 26px 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
-    .login-head { text-align: center; margin-bottom: 22px; }
-    .login-title { margin-top: 10px; font-size: 22px; font-weight: 800; }
+    .login-head { text-align: center; margin-bottom: 20px; }
+    .login-title { margin-top: 8px; font-size: 21px; font-weight: 800; }
     .login-title span { color: var(--accent); }
-    .login-desc { margin-top: 6px; font-size: 12.8px; color: var(--muted); line-height: 1.5; }
+    .login-desc { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 
     .login-panel {
       background: rgba(8, 21, 38, 0.78);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
     }
 
     .google-wrap {
@@ -90,44 +89,28 @@
       flex-direction: column;
       align-items: center;
       gap: 12px;
-      padding: 8px 0;
+      padding: 6px 0;
     }
 
     .login-msg {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 12.5px;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12px;
       line-height: 1.45;
       display: none;
     }
     .login-msg.show { display: block; }
-    .login-msg.err {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #FECACA;
-    }
-    .login-msg.info {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #BAE6FD;
-    }
+    .login-msg.err { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #FECACA; }
+    .login-msg.info { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #BAE6FD; }
+    .login-foot-link { text-align: center; margin-top: 10px; }
 
-    .login-foot-link {
-      text-align: center;
-      margin-top: 12px;
-    }
-
-    /* ==================== APP SHELL (DASHBOARD) ==================== */
-    .app-shell {
-      display: none;
-      min-height: 100vh;
-    }
+    /* ==================== APP SHELL ==================== */
+    .app-shell { display: none; min-height: 100vh; }
     .app-shell.active { display: flex; }
 
-    /* SIDEBAR */
     .sidebar {
-      width: 276px;
+      width: 232px;
       background: var(--bg-side);
       border-right: 1px solid var(--border);
       display: flex;
@@ -138,41 +121,35 @@
       height: 100vh;
     }
 
-    .brand-head {
-      padding: 18px 18px 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
+    .brand-head { padding: 14px 14px 12px; border-bottom: 1px solid var(--border); }
     .brand-tag {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 99px;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #7DD3FC;
     }
-
-    .brand-title { margin-top: 8px; font-size: 18.5px; font-weight: 800; }
+    .brand-title { margin-top: 6px; font-size: 17px; font-weight: 800; }
     .brand-title span { color: var(--accent); }
-    .brand-sub { margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+    .brand-sub { margin-top: 2px; font-size: 11px; color: var(--muted); }
 
     .dev-profile {
-      margin: 12px 14px 4px;
-      padding: 10px 11px;
-      border-radius: 10px;
+      margin: 10px 12px 4px;
+      padding: 8px 10px;
+      border-radius: 9px;
       background: rgba(8, 21, 38, 0.85);
-      border: 1px solid rgba(34, 197, 94, 0.3);
+      border: 1px solid rgba(34, 197, 94, 0.28);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
     .dev-avatar {
-      width: 34px;
-      height: 34px;
+      width: 30px; height: 30px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid rgba(56, 189, 248, 0.5);
@@ -180,44 +157,44 @@
       flex-shrink: 0;
     }
     .dev-info { min-width: 0; flex: 1; }
-    .dev-name { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .dev-email { font-size: 10.8px; color: #7DD3FC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dev-name { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dev-email { font-size: 10.5px; color: #7DD3FC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .conn-pill {
-      margin: 6px 14px 6px;
-      padding: 7px 11px;
-      border-radius: 9px;
+      margin: 6px 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
       background: rgba(8, 21, 38, 0.75);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
+      gap: 6px;
+      font-size: 11px;
       font-weight: 700;
     }
-    .conn-left { display: flex; align-items: center; gap: 8px; }
+    .conn-left { display: flex; align-items: center; gap: 7px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .dot.live { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .dot.off  { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
     .nav-list {
-      padding: 8px 12px;
+      padding: 6px 10px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       overflow-y: auto;
     }
 
     .nav-btn {
       width: 100%;
-      padding: 10px 13px;
+      padding: 9px 11px;
       border: 1px solid transparent;
-      border-radius: 10px;
+      border-radius: 9px;
       background: transparent;
       color: #CBD5E1;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       text-align: left;
       cursor: pointer;
@@ -229,14 +206,14 @@
     .nav-btn:hover { background: rgba(56, 189, 248, 0.08); color: #FFFFFF; }
     .nav-btn.active {
       background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.38);
+      border-color: rgba(56, 189, 248, 0.36);
       color: #7DD3FC;
     }
 
     .nav-count {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 1px 7px;
       border-radius: 99px;
       background: rgba(148, 163, 184, 0.16);
       color: #E2E8F0;
@@ -248,152 +225,170 @@
     }
 
     .side-foot {
-      padding: 12px 14px;
+      padding: 10px 12px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
-    .sync-meta { font-size: 11px; color: var(--muted); text-align: center; }
+    .sync-meta { font-size: 10.5px; color: var(--muted); text-align: center; }
 
     /* MAIN */
-    .main {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 
     .topbar {
-      padding: 14px 26px;
-      background: rgba(11, 25, 44, 0.8);
+      padding: 12px 20px;
+      background: rgba(11, 25, 44, 0.85);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       position: sticky;
       top: 0;
       z-index: 20;
       backdrop-filter: blur(8px);
     }
 
-    .topbar h1 { font-size: 19px; font-weight: 800; }
-    .topbar-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .topbar-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .topbar h1 { font-size: 17.5px; font-weight: 800; }
+    .topbar-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .content { padding: 22px 26px 40px; max-width: 1400px; width: 100%; }
+    .content { padding: 16px 18px 36px; max-width: 1440px; width: 100%; }
     .view-panel { display: none; }
     .view-panel.active { display: block; }
 
     /* BUTTONS */
     .btn {
-      padding: 8px 14px;
-      border-radius: 9px;
+      padding: 7px 12px;
+      border-radius: 8px;
       border: 1px solid transparent;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
       transition: transform 0.1s, opacity 0.15s, background 0.15s;
       text-decoration: none;
+      white-space: nowrap;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-      color: #061325;
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-dark), var(--accent)); color: #061325; }
+    .btn-success { background: rgba(34, 197, 94, 0.18); border-color: rgba(34, 197, 94, 0.45); color: #86EFAC; }
+    .btn-success:hover { background: rgba(34, 197, 94, 0.28); }
+    .btn-secondary { background: rgba(148, 163, 184, 0.12); border-color: var(--border); color: #E2E8F0; }
+    .btn-secondary:hover { background: rgba(148, 163, 184, 0.22); }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.4); color: #FCA5A5; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.26); }
+    .btn-amber { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.42); color: #FCD34D; }
+    .btn-amber:hover { background: rgba(245, 158, 11, 0.26); }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 7px; }
+    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+    .btn-full { width: 100%; }
+
+    .act-group { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+
+    /* LAMPU STATUS ONLINE / OFFLINE */
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
     }
-    .btn-success {
-      background: rgba(34, 197, 94, 0.2);
-      border-color: rgba(34, 197, 94, 0.45);
+    .online-pill.is-on {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.42);
       color: #86EFAC;
     }
-    .btn-success:hover { background: rgba(34, 197, 94, 0.3); }
-    .btn-secondary {
-      background: rgba(148, 163, 184, 0.12);
-      border-color: var(--border);
-      color: #E2E8F0;
+    .online-pill.is-off {
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #94A3B8;
     }
-    .btn-secondary:hover { background: rgba(148, 163, 184, 0.22); }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      border-color: rgba(239, 68, 68, 0.38);
-      color: #FCA5A5;
+    .lamp {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
-    .btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
-    .btn-amber {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(245, 158, 11, 0.42);
-      color: #FCD34D;
+    .lamp.on {
+      background: #22C55E;
+      box-shadow: 0 0 8px #22C55E, 0 0 3px #BBF7D0;
+      animation: lampPulse 1.8s ease-in-out infinite;
     }
-    .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 7px; }
-    .btn-full { width: 100%; justify-content: center; }
+    .lamp.off {
+      background: #475569;
+    }
+    @keyframes lampPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.9); }
+    }
 
     /* BANNERS */
     .alert-banner {
-      padding: 13px 16px;
-      border-radius: 12px;
-      margin-bottom: 18px;
-      font-size: 13px;
-      line-height: 1.5;
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
     .alert-banner.hidden { display: none; }
-    .alert-amber {
-      background: rgba(245, 158, 11, 0.13);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #FDE68A;
-    }
+    .alert-amber { background: rgba(245, 158, 11, 0.13); border: 1px solid rgba(245, 158, 11, 0.4); color: #FDE68A; }
 
     /* STATS */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-      margin-bottom: 20px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
     .stat-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 16px 18px;
+      border-radius: 12px;
+      padding: 13px 15px;
     }
-    .stat-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
-    .stat-val { margin-top: 7px; font-size: 27px; font-weight: 800; }
-    .stat-note { margin-top: 3px; font-size: 11.5px; color: #7DD3FC; }
+    .stat-label { font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-val { margin-top: 5px; font-size: 24px; font-weight: 800; }
+    .stat-note { margin-top: 2px; font-size: 11px; color: #7DD3FC; }
 
     /* CARDS & TABLES */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
     .card-head {
-      padding: 15px 18px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
-    .card-title { font-size: 14.5px; font-weight: 800; }
-    .toolbar { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .card-title { font-size: 13.8px; font-weight: 800; }
+    .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .input, .select, .textarea {
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 8px;
       color: var(--text);
-      padding: 8px 12px;
-      font-size: 13px;
+      padding: 7px 10px;
+      font-size: 12.5px;
       outline: none;
       width: 100%;
     }
@@ -403,21 +398,21 @@
     .textarea { resize: vertical; min-height: 70px; }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
     thead th {
       text-align: left;
-      padding: 11px 14px;
-      background: rgba(8, 21, 38, 0.75);
+      padding: 9px 10px;
+      background: rgba(8, 21, 38, 0.78);
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10.2px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
     tbody td {
-      padding: 12px 14px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.11);
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
       vertical-align: middle;
     }
     tbody tr:hover { background: rgba(56, 189, 248, 0.04); }
@@ -426,25 +421,25 @@
       display: inline-flex;
       align-items: center;
       font-family: Consolas, "Courier New", monospace;
-      font-size: 12px;
+      font-size: 11.2px;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
       background: rgba(56, 189, 248, 0.14);
       color: #7DD3FC;
       border: 1px solid rgba(56, 189, 248, 0.3);
       cursor: pointer;
     }
-    .id-chip:hover { background: rgba(56, 189, 248, 0.26); }
+    .id-chip:hover { background: rgba(56, 189, 248, 0.25); }
 
-    .sub-text { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .silsilah-text { font-size: 11.5px; color: #BAE6FD; margin-top: 3px; line-height: 1.4; }
+    .sub-text { font-size: 10.8px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .silsilah-text { font-size: 11px; color: #BAE6FD; line-height: 1.35; max-width: 190px; }
 
     .badge {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 99px;
-      font-size: 10.8px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.3px;
       white-space: nowrap;
@@ -455,81 +450,73 @@
     .badge-info   { background: rgba(56, 189, 248, 0.15); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.35); }
     .badge-purple { background: rgba(168, 85, 247, 0.16); color: #D8B4FE; border: 1px solid rgba(168, 85, 247, 0.4); }
 
-    .pair-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pair-wrap { display: flex; flex-wrap: wrap; gap: 4px; }
     .pair-chip {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
       background: rgba(15, 39, 71, 0.95);
       border: 1px solid rgba(56, 189, 248, 0.3);
       color: #BAE6FD;
     }
 
-    .empty-row { text-align: center; padding: 28px 16px !important; color: var(--muted); }
+    .empty-row { text-align: center; padding: 20px 14px !important; color: var(--muted); font-size: 12.2px; }
 
     /* PENDING QUEUE CARDS */
     .queue-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-      gap: 14px;
-      padding: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 12px;
+      padding: 14px;
     }
     .queue-card {
       background: rgba(8, 21, 38, 0.9);
       border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 12px;
-      padding: 15px 16px;
+      border-radius: 11px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .queue-ref-box {
-      padding: 9px 11px;
+      padding: 8px 10px;
       border-radius: 8px;
       background: rgba(56, 189, 248, 0.08);
       border: 1px solid rgba(56, 189, 248, 0.25);
-      font-size: 12px;
-      line-height: 1.5;
+      font-size: 11.5px;
+      line-height: 1.45;
     }
 
     /* FORM & MODAL */
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
-    .form-group label { font-size: 12px; font-weight: 700; color: #CBD5E1; }
+    .form-group label { font-size: 11.5px; font-weight: 700; color: #CBD5E1; }
 
     .check-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-      max-height: 150px;
+      gap: 6px;
+      max-height: 145px;
       overflow-y: auto;
-      padding: 9px;
+      padding: 8px;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 8px;
     }
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 6px;
-    }
+    .check-item { display: flex; align-items: center; gap: 7px; font-size: 11.5px; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
     .check-item:hover { background: rgba(56, 189, 248, 0.08); }
-    .check-item input { accent-color: var(--accent); width: 15px; height: 15px; }
+    .check-item input { accent-color: var(--accent); width: 14px; height: 14px; }
 
     .mapping-box {
-      padding: 13px 15px;
-      border-radius: 10px;
+      padding: 12px 14px;
+      border-radius: 9px;
       background: rgba(8, 21, 38, 0.85);
       border: 1px solid rgba(56, 189, 248, 0.28);
-      margin-bottom: 16px;
-      font-size: 12.3px;
-      line-height: 1.7;
+      margin-bottom: 14px;
+      font-size: 12px;
+      line-height: 1.65;
       color: #CBD5E1;
     }
     .mapping-box code { color: #7DD3FC; font-family: Consolas, "Courier New", monospace; }
@@ -543,48 +530,49 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
       width: 100%;
-      max-width: 620px;
+      max-width: 580px;
       background: var(--bg-side);
       border: 1px solid rgba(56, 189, 248, 0.38);
-      border-radius: 15px;
+      border-radius: 14px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
       overflow: hidden;
     }
     .modal-head {
-      padding: 15px 20px;
+      padding: 13px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      font-size: 14px;
     }
-    .modal-body { padding: 18px 20px; max-height: 74vh; overflow-y: auto; }
+    .modal-body { padding: 16px 18px; max-height: 74vh; overflow-y: auto; }
     .modal-foot {
-      padding: 13px 20px;
+      padding: 12px 18px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: flex-end;
-      gap: 9px;
+      gap: 8px;
       background: rgba(8, 21, 38, 0.5);
     }
 
-    .stars { color: #FBBF24; letter-spacing: 1px; font-size: 13px; }
+    .stars { color: #FBBF24; letter-spacing: 1px; font-size: 12.5px; }
 
     .toast {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
+      right: 18px;
+      bottom: 18px;
       z-index: 350;
-      padding: 12px 18px;
-      border-radius: 10px;
+      padding: 10px 16px;
+      border-radius: 9px;
       background: #0F2948;
       border: 1px solid var(--accent);
       color: #F8FAFC;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
       opacity: 0;
@@ -603,18 +591,17 @@
 
   <div class="loading-bar" id="loadingBar"></div>
 
-  <!-- ==================== 1. GERBANG LOGIN GOOGLE DEVELOPER ==================== -->
+  <!-- 1. GERBANG LOGIN DEVELOPER -->
   <section class="login-screen" id="loginScreen">
     <div class="login-card">
       <div class="login-head">
         <span class="brand-tag">MASTER DEVELOPER KSM_KMK</span>
-        <div class="login-title"><span>Admin</span> Pusat PC <small style="font-size:12px;color:#7DD3FC;">v2.1</small></div>
-        <div class="login-desc">Akses khusus Gmail Developer resmi. Data tidak dimuat sebelum identitas Google diverifikasi oleh server pusat.</div>
+        <div class="login-title"><span>Admin</span> Pusat PC <small style="font-size:12px;color:#7DD3FC;">v2.2</small></div>
+        <div class="login-desc">Akses khusus Gmail Developer resmi. Data tidak dimuat sebelum identitas Google diverifikasi server pusat.</div>
       </div>
 
-      <!-- Panel Pengaturan Awal Per PC (URL & Client ID disimpan lokal di browser PC ini saja) -->
       <div class="login-panel" id="loginSetupBox">
-        <div style="font-size:12.5px; font-weight:800; color:#7DD3FC; margin-bottom:10px;">Pengaturan Koneksi PC Ini (Isi Sekali Saja)</div>
+        <div style="font-size:12px; font-weight:800; color:#7DD3FC; margin-bottom:10px;">Pengaturan Koneksi PC Ini (Isi Sekali Saja)</div>
         <div style="display:flex; flex-direction:column; gap:10px;">
           <div class="form-group">
             <label>URL Web App Backend_pusat_KSM_KMK (/exec)</label>
@@ -632,10 +619,9 @@
         </div>
       </div>
 
-      <!-- Panel Tombol Login Google -->
       <div class="login-panel" id="loginBtnSection" style="display:none;">
         <div class="google-wrap">
-          <div style="font-size:12.5px; color:#CBD5E1; text-align:center;">Klik tombol di bawah dan pilih akun <b>Gmail Developer</b> Anda:</div>
+          <div style="font-size:12px; color:#CBD5E1; text-align:center;">Klik tombol di bawah dan pilih akun <b>Gmail Developer</b> Anda:</div>
           <div id="googleBtnWrap"></div>
           <div class="sub-text" id="loginConfigPreview" style="text-align:center;"></div>
         </div>
@@ -649,13 +635,12 @@
     </div>
   </section>
 
-  <!-- ==================== 2. DASHBOARD UTAMA (TERBUKA SETELAH LOGIN) ==================== -->
+  <!-- 2. DASHBOARD UTAMA -->
   <div class="app-shell" id="appShell">
-    <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="brand-head">
-        <span class="brand-tag">MASTER DEVELOPER KSM_KMK</span>
-        <div class="brand-title"><span>Admin</span> Pusat PC <small style="font-size:11px;color:#7DD3FC;">v2.1</small></div>
+        <span class="brand-tag">MASTER DEVELOPER</span>
+        <div class="brand-title"><span>Admin</span> Pusat <small style="font-size:11px;color:#7DD3FC;">v2.2</small></div>
         <div class="brand-sub">Backend_pusat_KSM_KMK</div>
       </div>
 
@@ -672,13 +657,11 @@
           <span class="dot off" id="connDot"></span>
           <span id="connText">Menghubungkan...</span>
         </div>
-        <span style="font-size:10.5px; color:#94A3B8;" id="devDeviceTag">PC</span>
+        <span style="font-size:10px; color:#94A3B8;" id="devDeviceTag">PC</span>
       </div>
 
       <nav class="nav-list">
-        <button class="nav-btn active" data-view="overview">
-          <span>Ringkasan Pusat</span>
-        </button>
+        <button class="nav-btn active" data-view="overview"><span>Ringkasan Pusat</span></button>
         <button class="nav-btn" data-view="invites">
           <span>Link Kunci &amp; Antrean</span>
           <span class="nav-count" id="navCountPending">0</span>
@@ -695,39 +678,33 @@
           <span>Laporan &amp; Rating</span>
           <span class="nav-count" id="navCountTiket">0</span>
         </button>
-        <button class="nav-btn" data-view="logs">
-          <span>Log Aktivitas</span>
-        </button>
-        <button class="nav-btn" data-view="settings">
-          <span>Koneksi &amp; Keamanan</span>
-        </button>
+        <button class="nav-btn" data-view="logs"><span>Log Aktivitas</span></button>
+        <button class="nav-btn" data-view="settings"><span>Koneksi &amp; Keamanan</span></button>
       </nav>
 
       <div class="side-foot">
         <button class="btn btn-secondary btn-full" id="btnRefreshData">Muat Ulang Data Live</button>
         <button class="btn btn-danger btn-full" id="btnLogoutSide">Keluar / Kunci Layar</button>
-        <div class="sync-meta" id="syncMeta">Auto-cek: 45 detik</div>
+        <div class="sync-meta" id="syncMeta">Auto-cek: 30 detik</div>
       </div>
     </aside>
 
-    <!-- MAIN WORKSPACE -->
     <main class="main">
       <header class="topbar">
         <div>
           <h1 id="pageTitle">Ringkasan Pusat</h1>
-          <div class="topbar-sub" id="pageSub">Kontrol Live Database Pusat_KSM_KMK_Developer (v2.1 OAuth)</div>
+          <div class="topbar-sub" id="pageSub">Kontrol Live Database Pusat_KSM_KMK_Developer (v2.2)</div>
         </div>
         <div class="topbar-actions">
-          <button class="btn btn-amber" id="btnOpenNotifModal">Kirim Notifikasi</button>
+          <button class="btn btn-amber" id="btnOpenNotifModal">Notifikasi</button>
           <button class="btn btn-primary" id="btnOpenAddKeyLink">+ Add Key LINK</button>
-          <button class="btn btn-danger btn-sm" id="btnLogoutTop" title="Kunci layar saat meninggalkan PC">Kunci</button>
+          <button class="btn btn-danger btn-sm" id="btnLogoutTop" title="Kunci layar">Kunci</button>
         </div>
       </header>
 
       <div class="content">
-        <!-- BANNER ANTREAN PENDING -->
         <div class="alert-banner alert-amber hidden" id="pendingBanner">
-          <div id="pendingBannerText">Ada pengajuan bengkel baru menunggu verifikasi &amp; aktivasi.</div>
+          <div id="pendingBannerText">Ada pengajuan bengkel baru menunggu aktivasi.</div>
           <button class="btn btn-primary btn-sm" data-jump="invites">Proses Antrean</button>
         </div>
 
@@ -737,7 +714,7 @@
             <div class="stat-card">
               <div class="stat-label">Bengkel Aktif</div>
               <div class="stat-val" id="statAktifBengkel">0</div>
-              <div class="stat-note" id="statTotalBengkel">dari 0 total</div>
+              <div class="stat-note" id="statOnlineBengkel">0 sedang online</div>
             </div>
             <div class="stat-card">
               <div class="stat-label">Antrean Pending</div>
@@ -745,9 +722,9 @@
               <div class="stat-note">Menunggu aktivasi</div>
             </div>
             <div class="stat-card">
-              <div class="stat-label">Link Kunci Aktif</div>
+              <div class="stat-label">Link Tersedia</div>
               <div class="stat-val" id="statLinkTersedia">0</div>
-              <div class="stat-note">Status TERSEDIA</div>
+              <div class="stat-note">Siap dipakai daftar</div>
             </div>
             <div class="stat-card">
               <div class="stat-label">Total Konsumen</div>
@@ -763,7 +740,7 @@
 
           <div class="card">
             <div class="card-head">
-              <div class="card-title">Aktivitas Sistem Terbaru (LOG_KMP-KMK)</div>
+              <div class="card-title">Aktivitas Sistem Terbaru</div>
               <button class="btn btn-secondary btn-sm" data-jump="logs">Lihat Semua Log</button>
             </div>
             <div class="table-wrap">
@@ -782,11 +759,11 @@
           </div>
         </section>
 
-        <!-- 2. LINK KUNCI & ANTREAN PENDING -->
+        <!-- 2. LINK KUNCI & ANTREAN -->
         <section class="view-panel" id="view-invites">
           <div class="card">
             <div class="card-head">
-              <div class="card-title">Antrean Pengajuan Bengkel Menunggu Aktivasi (PENDING)</div>
+              <div class="card-title">Antrean Pengajuan Bengkel (PENDING)</div>
               <span class="badge badge-warn" id="queueBadgeCount">0 Antrean</span>
             </div>
             <div id="pendingQueueContainer"></div>
@@ -794,29 +771,29 @@
 
           <div class="card">
             <div class="card-head">
-              <div class="card-title">Daftar Link Kunci Undangan Developer (LINK_KUNCI)</div>
+              <div class="card-title">Daftar Link Kunci Undangan (LINK_KUNCI)</div>
               <div class="toolbar">
                 <select class="select" id="filterStatusLink">
                   <option value="ALL">Semua Status</option>
                   <option value="TERSEDIA">TERSEDIA</option>
                   <option value="MENUNGGU_AKTIVASI">MENUNGGU_AKTIVASI</option>
                   <option value="AKTIF">AKTIF</option>
+                  <option value="NONAKTIF">NONAKTIF</option>
                   <option value="DIBATALKAN">DIBATALKAN</option>
                   <option value="HANGUS">HANGUS</option>
                   <option value="DITOLAK">DITOLAK</option>
                 </select>
-                <button class="btn btn-primary" id="btnAddKeyLink2">+ Add Key LINK</button>
+                <button class="btn btn-primary btn-sm" id="btnAddKeyLink2">+ Add Key LINK</button>
               </div>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Kode Kunci &amp; Link</th>
-                    <th>Target Catatan</th>
-                    <th>ID Key Bengkel</th>
-                    <th>Status &amp; Batas Waktu</th>
-                    <th>Keterangan Silsilah</th>
+                    <th>Kode &amp; Target</th>
+                    <th>Bengkel &amp; Online</th>
+                    <th>Status &amp; Batas</th>
+                    <th>Keterangan</th>
                     <th>Aksi</th>
                   </tr>
                 </thead>
@@ -832,7 +809,7 @@
             <div class="card-head">
               <div class="card-title">Daftar Bengkel Mitra (MASTER_BENGKEL)</div>
               <div class="toolbar">
-                <input type="text" class="input" id="searchBengkel" placeholder="Cari ID Key, nama, owner, perujuk...">
+                <input type="text" class="input" id="searchBengkel" placeholder="Cari ID, nama, owner...">
                 <select class="select" id="filterStatusBengkel">
                   <option value="ALL">Semua Status</option>
                   <option value="AKTIF">AKTIF</option>
@@ -840,19 +817,18 @@
                   <option value="NONAKTIF">NONAKTIF</option>
                   <option value="DITOLAK">DITOLAK</option>
                 </select>
-                <button class="btn btn-primary" id="btnAddBengkel">+ Input Bengkel Manual</button>
+                <button class="btn btn-primary btn-sm" id="btnAddBengkel">+ Input Bengkel</button>
               </div>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>ID Key Bengkel</th>
+                    <th>ID Key &amp; Online</th>
                     <th>Bengkel &amp; Kontak</th>
-                    <th>Jejak Silsilah (Disarankan Oleh)</th>
-                    <th>Masa Aktif &amp; Server</th>
-                    <th>Status</th>
-                    <th>Link &amp; Aksi</th>
+                    <th>Silsilah</th>
+                    <th>Status &amp; Masa Aktif</th>
+                    <th>Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="bengkelTableBody"></tbody>
@@ -871,7 +847,7 @@
                 <select class="select" id="filterBengkelKonsumen">
                   <option value="ALL">Semua Bengkel</option>
                 </select>
-                <button class="btn btn-primary" id="btnAddKonsumen">+ Tambah Konsumen</button>
+                <button class="btn btn-primary btn-sm" id="btnAddKonsumen">+ Konsumen</button>
               </div>
             </div>
             <div class="table-wrap">
@@ -905,7 +881,7 @@
                 </select>
                 <select class="select" id="filterStatusFeedback">
                   <option value="ALL">Semua Status</option>
-                  <option value="BARU">BARU (Belum Dibalas)</option>
+                  <option value="BARU">BARU</option>
                   <option value="DIBALAS">DIBALAS</option>
                   <option value="SELESAI">SELESAI</option>
                 </select>
@@ -918,7 +894,7 @@
                     <th>Tiket &amp; Waktu</th>
                     <th>Pengirim</th>
                     <th>Kategori &amp; Rating</th>
-                    <th>Pesan &amp; Balasan Developer</th>
+                    <th>Pesan &amp; Balasan</th>
                     <th>Status</th>
                     <th>Aksi</th>
                   </tr>
@@ -957,11 +933,11 @@
             <div class="card-head">
               <div class="card-title">Pengaturan Koneksi &amp; Sesi PC Ini</div>
             </div>
-            <div style="padding: 20px;">
+            <div style="padding: 18px;">
               <div class="mapping-box">
-                <div><b>Status Keamanan:</b> Terverifikasi lewat <code>Google OAuth 2.0</code> (Khusus 1 Gmail Developer)</div>
-                <div><b>Backend:</b> <code>Backend_pusat_KSM_KMK</code> &rarr; <code>Backend_code.gs</code> (v2.1)</div>
-                <div><b>Database:</b> <code>Database Pusat_KSM_KMK_Developer</code> (5 Tab Aktif)</div>
+                <div><b>Keamanan:</b> <code>Google OAuth 2.0</code> (Khusus 1 Gmail Developer)</div>
+                <div><b>Backend:</b> <code>Backend_pusat_KSM_KMK</code> &rarr; <code>Backend_code.gs</code> (v2.2)</div>
+                <div><b>Status Online:</b> Lampu hijau menyala jika bengkel aktif dalam 3 menit terakhir.</div>
               </div>
 
               <div class="form-grid">
@@ -978,17 +954,17 @@
                   <input type="text" class="input" id="cfgDeviceLabel" autocomplete="off" placeholder="PC Bengkel / PC Rumah">
                 </div>
                 <div class="form-group">
-                  <label>Cek Otomatis Pengajuan Baru (Notifikasi)</label>
+                  <label>Cek Otomatis Pengajuan &amp; Status Online</label>
                   <select class="select" id="cfgAutoPoll">
-                    <option value="ON">Aktif (Setiap 45 Detik)</option>
+                    <option value="ON">Aktif (Setiap 30 Detik)</option>
                     <option value="OFF">Mati (Refresh Manual)</option>
                   </select>
                 </div>
               </div>
 
-              <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <div style="margin-top: 16px; display: flex; gap: 9px; flex-wrap: wrap;">
                 <button class="btn btn-primary" id="btnSaveConfig">Simpan Pengaturan</button>
-                <button class="btn btn-secondary" id="btnTestInitGas">Tes Koneksi ke Server</button>
+                <button class="btn btn-secondary" id="btnTestInitGas">Tes Koneksi Server</button>
                 <button class="btn btn-danger" id="btnLogoutSettings">Keluar dari Sesi PC Ini</button>
               </div>
             </div>
@@ -1003,13 +979,13 @@
     <div class="modal-box">
       <div class="modal-head">
         <strong>Buat Link Kunci Undangan Baru (+ Add Key LINK)</strong>
-        <button class="btn btn-secondary btn-sm" data-close="modalAddKeyLink">Tutup</button>
+        <button class="btn btn-secondary btn-xs" data-close="modalAddKeyLink">Tutup</button>
       </div>
       <div class="modal-body">
         <div class="form-grid">
           <div class="form-group full">
-            <label>Catatan Target Bengkel (Untuk Siapa Link Ini Dibuat?)</label>
-            <input type="text" class="input" id="fLinkTarget" placeholder="Contoh: Mas Budi — Berkah Motor Cirebon">
+            <label>Catatan Target Bengkel</label>
+            <input type="text" class="input" id="fLinkTarget" placeholder="Contoh: Mas Budi — Berkah Motor">
           </div>
           <div class="form-group full">
             <label>Batas Masa Berlaku Link Jika Belum Dipakai</label>
@@ -1021,40 +997,39 @@
             </select>
           </div>
         </div>
-        <div id="newLinkResultBox" style="display:none; margin-top:16px;" class="mapping-box">
+        <div id="newLinkResultBox" style="display:none; margin-top:14px;" class="mapping-box">
           <div style="color:#86EFAC; font-weight:800; margin-bottom:6px;">Link Kunci Berhasil Dibuat!</div>
           <div style="word-break:break-all; margin-bottom:10px;"><code id="newLinkResultUrl"></code></div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" id="btnCopyNewLink">Salin Link</button>
-            <a class="btn btn-success btn-sm" id="btnWaNewLink" target="_blank" rel="noopener">Bagikan via WhatsApp</a>
+          <div class="act-group">
+            <button class="btn btn-primary btn-xs" id="btnCopyNewLink">Salin Link</button>
+            <a class="btn btn-success btn-xs" id="btnWaNewLink" target="_blank" rel="noopener">Bagikan via WA</a>
           </div>
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn btn-secondary" data-close="modalAddKeyLink">Tutup</button>
-        <button class="btn btn-primary" id="btnSubmitAddKeyLink">Generate Link Kunci</button>
+        <button class="btn btn-secondary btn-sm" data-close="modalAddKeyLink">Tutup</button>
+        <button class="btn btn-primary btn-sm" id="btnSubmitAddKeyLink">Generate Link Kunci</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: VERIFIKASI & AKTIVASI BENGKEL PENDING -->
+  <!-- MODAL 2: VERIFIKASI & AKTIVASI -->
   <div class="modal-backdrop" id="modalAktivasi">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>Verifikasi &amp; Kunci Aktivasi Bengkel</strong>
-        <button class="btn btn-secondary btn-sm" data-close="modalAktivasi">Tutup</button>
+        <strong>Verifikasi &amp; Aktivasi Bengkel</strong>
+        <button class="btn btn-secondary btn-xs" data-close="modalAktivasi">Tutup</button>
       </div>
       <div class="modal-body">
         <div class="mapping-box" id="aktInfoBox"></div>
         <div class="form-grid">
           <div class="form-group full">
-            <label style="color:#FCD34D;">Konfirmasi Cocok-Silang ID Key Bengkel * (Tempel ID Key dari WA)</label>
+            <label style="color:#FCD34D;">Konfirmasi Cocok-Silang ID Key Bengkel *</label>
             <input type="text" class="input" id="fAktKonfirmasiId" placeholder="Contoh: BERKAH_MOTOR_1762543">
-            <div class="sub-text">Aktivasi otomatis ditolak jika ID Key tidak cocok 100% dengan pengajuan.</div>
           </div>
           <div class="form-group full">
-            <label>Catatan Verifikasi / Hasil Telepon Perujuk</label>
-            <input type="text" class="input" id="fAktCatatan" placeholder="Contoh: Sudah telpon Berkah Motor, benar rekan bengkel">
+            <label>Catatan Verifikasi</label>
+            <input type="text" class="input" id="fAktCatatan" placeholder="Contoh: Sudah konfirmasi via WA">
           </div>
           <div class="form-group">
             <label>Tanggal Expired (Kosong = Masa Manfaat)</label>
@@ -1068,26 +1043,26 @@
         <input type="hidden" id="fAktTargetId">
       </div>
       <div class="modal-foot" style="justify-content:space-between;">
-        <button class="btn btn-danger" id="btnTolakDariModal">Tolak &amp; Blokir Gmail</button>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-secondary" data-close="modalAktivasi">Batal</button>
-          <button class="btn btn-primary" id="btnSubmitAktivasi">Kunci &amp; Aktifkan</button>
+        <button class="btn btn-danger btn-sm" id="btnTolakDariModal">Tolak &amp; Blokir</button>
+        <div class="act-group">
+          <button class="btn btn-secondary btn-sm" data-close="modalAktivasi">Batal</button>
+          <button class="btn btn-primary btn-sm" id="btnSubmitAktivasi">Kunci &amp; Aktifkan</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: FORM TAMBAH / EDIT BENGKEL -->
+  <!-- MODAL 3: FORM BENGKEL -->
   <div class="modal-backdrop" id="modalBengkel">
     <div class="modal-box">
       <div class="modal-head">
         <strong id="modalBengkelTitle">Edit Bengkel</strong>
-        <button class="btn btn-secondary btn-sm" data-close="modalBengkel">Tutup</button>
+        <button class="btn btn-secondary btn-xs" data-close="modalBengkel">Tutup</button>
       </div>
       <div class="modal-body">
         <div class="form-grid">
           <div class="form-group">
-            <label>ID Key Bengkel (Kosong = Auto-Generate)</label>
+            <label>ID Key Bengkel (Kosong = Auto)</label>
             <input type="text" class="input" id="fBklId" placeholder="Otomatis dari Nama Bengkel">
           </div>
           <div class="form-group">
@@ -1120,11 +1095,11 @@
             <input type="text" class="input" id="fBklAlamat">
           </div>
           <div class="form-group">
-            <label>Link Google Maps (Opsional)</label>
+            <label>Link Google Maps</label>
             <input type="url" class="input" id="fBklMaps" placeholder="https://maps.google.com/...">
           </div>
           <div class="form-group">
-            <label>Tanggal Expired (Kosong = Masa Manfaat)</label>
+            <label>Tanggal Expired</label>
             <input type="date" class="input" id="fBklExpired">
           </div>
           <div class="form-group full">
@@ -1132,23 +1107,23 @@
             <input type="url" class="input" id="fBklUrl" placeholder="https://script.google.com/macros/s/.../exec">
           </div>
           <div class="form-group full">
-            <label>Jejak Silsilah (Terkunci Permanen)</label>
+            <label>Jejak Silsilah</label>
             <input type="text" class="input" id="fBklSilsilah" readonly>
           </div>
           <div class="form-group full">
             <label>Notifikasi Pusat Khusus Bengkel Ini</label>
-            <input type="text" class="input" id="fBklNotif" placeholder="Kosongkan jika tidak ada pengumuman">
+            <input type="text" class="input" id="fBklNotif">
           </div>
           <div class="form-group full">
-            <label>Catatan Verifikasi &amp; Internal</label>
+            <label>Catatan Internal</label>
             <textarea class="textarea" id="fBklCatatan"></textarea>
           </div>
         </div>
         <input type="hidden" id="fBklIsEdit" value="0">
       </div>
       <div class="modal-foot">
-        <button class="btn btn-secondary" data-close="modalBengkel">Batal</button>
-        <button class="btn btn-primary" id="btnSubmitBengkel">Simpan Data Bengkel</button>
+        <button class="btn btn-secondary btn-sm" data-close="modalBengkel">Batal</button>
+        <button class="btn btn-primary btn-sm" id="btnSubmitBengkel">Simpan Data</button>
       </div>
     </div>
   </div>
@@ -1158,7 +1133,7 @@
     <div class="modal-box">
       <div class="modal-head">
         <strong id="modalKonsumenTitle">Tambah / Pairing Konsumen</strong>
-        <button class="btn btn-secondary btn-sm" data-close="modalKonsumen">Tutup</button>
+        <button class="btn btn-secondary btn-xs" data-close="modalKonsumen">Tutup</button>
       </div>
       <div class="modal-body">
         <div class="form-grid">
@@ -1186,7 +1161,7 @@
             <input type="email" class="input" id="fKsmEmail">
           </div>
           <div class="form-group full">
-            <label>Pairing ke Bengkel (Bisa pilih lebih dari satu)</label>
+            <label>Pairing ke Bengkel</label>
             <div class="check-grid" id="fKsmBengkelChecks"></div>
           </div>
           <div class="form-group full">
@@ -1196,18 +1171,18 @@
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn btn-secondary" data-close="modalKonsumen">Batal</button>
-        <button class="btn btn-primary" id="btnSubmitKonsumen">Simpan Konsumen</button>
+        <button class="btn btn-secondary btn-sm" data-close="modalKonsumen">Batal</button>
+        <button class="btn btn-primary btn-sm" id="btnSubmitKonsumen">Simpan</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 5: BALAS LAPORAN / RATING -->
+  <!-- MODAL 5: BALAS LAPORAN -->
   <div class="modal-backdrop" id="modalBalas">
     <div class="modal-box">
       <div class="modal-head">
         <strong>Balas Laporan / Solusi Developer</strong>
-        <button class="btn btn-secondary btn-sm" data-close="modalBalas">Tutup</button>
+        <button class="btn btn-secondary btn-xs" data-close="modalBalas">Tutup</button>
       </div>
       <div class="modal-body">
         <div class="mapping-box" id="balasInfoBox"></div>
@@ -1220,25 +1195,25 @@
             </select>
           </div>
           <div class="form-group full">
-            <label>Tawaran Solusi / Balasan Developer *</label>
-            <textarea class="textarea" id="fBalasTeks" style="min-height:105px;" placeholder="Tulis jawaban, solusi, atau tindak lanjut..."></textarea>
+            <label>Balasan Developer *</label>
+            <textarea class="textarea" id="fBalasTeks" style="min-height:100px;"></textarea>
           </div>
         </div>
         <input type="hidden" id="fBalasTiketId">
       </div>
       <div class="modal-foot">
-        <button class="btn btn-secondary" data-close="modalBalas">Batal</button>
-        <button class="btn btn-primary" id="btnSubmitBalas">Kirim Balasan</button>
+        <button class="btn btn-secondary btn-sm" data-close="modalBalas">Batal</button>
+        <button class="btn btn-primary btn-sm" id="btnSubmitBalas">Kirim Balasan</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 6: KIRIM NOTIFIKASI PUSAT -->
+  <!-- MODAL 6: NOTIFIKASI PUSAT -->
   <div class="modal-backdrop" id="modalNotif">
     <div class="modal-box">
       <div class="modal-head">
         <strong>Kirim Notifikasi Pusat ke Bengkel (KSM)</strong>
-        <button class="btn btn-secondary btn-sm" data-close="modalNotif">Tutup</button>
+        <button class="btn btn-secondary btn-xs" data-close="modalNotif">Tutup</button>
       </div>
       <div class="modal-body">
         <div class="form-grid">
@@ -1247,14 +1222,14 @@
             <select class="select" id="fNotifTarget"></select>
           </div>
           <div class="form-group full">
-            <label>Isi Pesan Notifikasi (Kosongkan untuk menghapus notifikasi aktif)</label>
-            <textarea class="textarea" id="fNotifPesan" style="min-height:100px;" placeholder="Tulis pemberitahuan untuk mitra bengkel..."></textarea>
+            <label>Isi Pesan (Kosongkan untuk menghapus notifikasi aktif)</label>
+            <textarea class="textarea" id="fNotifPesan" style="min-height:95px;"></textarea>
           </div>
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn btn-secondary" data-close="modalNotif">Batal</button>
-        <button class="btn btn-primary" id="btnSubmitNotif">Kirim Notifikasi</button>
+        <button class="btn btn-secondary btn-sm" data-close="modalNotif">Batal</button>
+        <button class="btn btn-primary btn-sm" id="btnSubmitNotif">Kirim Notifikasi</button>
       </div>
     </div>
   </div>
@@ -1276,12 +1251,12 @@
       let gisRetryTimer = null;
 
       const VIEW_META = {
-        overview: ['Ringkasan Pusat', 'Kontrol Live Database Pusat_KSM_KMK_Developer (v2.1 OAuth)'],
-        invites:  ['Link Kunci & Antrean', 'Terbitkan Link Kunci Developer dan verifikasi pengajuan bengkel PENDING'],
-        bengkel:  ['Master Bengkel', 'Kelola ID Key bengkel, jejak silsilah, masa aktif, dan link undangan'],
+        overview: ['Ringkasan Pusat', 'Kontrol Live Database Pusat_KSM_KMK_Developer (v2.2)'],
+        invites:  ['Link Kunci & Antrean', 'Terbitkan Link Kunci, kontrol Aktif/Nonaktif, hapus, dan verifikasi PENDING'],
+        bengkel:  ['Master Bengkel', 'Pantau status Online/Offline, kontrol akses aplikasi, dan kelola data bengkel'],
         konsumen: ['Master Konsumen', 'Kelola ID Konsumen global dan pairing ke bengkel mitra'],
         feedback: ['Laporan & Rating', 'Kritik, saran, laporan masalah, dan penilaian dari KSM & KMK'],
-        logs:     ['Log Aktivitas', 'Rekam jejak seluruh perubahan sistem di tab LOG_KMP-KMK'],
+        logs:     ['Log Aktivitas', 'Rekam jejak seluruh perubahan sistem'],
         settings: ['Koneksi & Keamanan', 'Pengaturan server, Client ID, dan sesi PC ini']
       };
 
@@ -1295,16 +1270,11 @@
         }
       }
 
-      function saveConfig() {
-        localStorage.setItem(STORAGE_CFG, JSON.stringify(config));
-      }
+      function saveConfig() { localStorage.setItem(STORAGE_CFG, JSON.stringify(config)); }
 
       function loadSession() {
-        try {
-          return JSON.parse(localStorage.getItem(STORAGE_SESS) || 'null');
-        } catch (e) {
-          return null;
-        }
+        try { return JSON.parse(localStorage.getItem(STORAGE_SESS) || 'null'); }
+        catch (e) { return null; }
       }
 
       function saveSession(sessObj) {
@@ -1315,11 +1285,7 @@
 
       function setLoginMessage(text, type) {
         const el = document.getElementById('loginStatusMsg');
-        if (!text) {
-          el.className = 'login-msg';
-          el.textContent = '';
-          return;
-        }
+        if (!text) { el.className = 'login-msg'; el.textContent = ''; return; }
         el.className = 'login-msg show ' + (type === 'err' ? 'err' : 'info');
         el.textContent = text;
       }
@@ -1339,7 +1305,7 @@
         document.getElementById('btnToggleLoginSetup').style.display = isReady ? 'inline-flex' : 'none';
 
         if (isReady) {
-          const shortClient = config.clientId.slice(0, 14) + '...' + config.clientId.slice(-26);
+          const shortClient = config.clientId.slice(0, 14) + '...' + config.clientId.slice(-24);
           document.getElementById('loginConfigPreview').textContent =
             'Perangkat: ' + (config.deviceLabel || 'PC Admin') + ' · Client ID: ' + shortClient;
           renderGoogleSignInButton();
@@ -1399,10 +1365,7 @@
             idToken: response.credential,
             deviceLabel: config.deviceLabel || 'PC Admin'
           });
-          saveSession({
-            token: res.sessionToken,
-            user: res.user
-          });
+          saveSession({ token: res.sessionToken, user: res.user });
           setLoginMessage('', 'info');
           showDashboard();
           await refreshData(false);
@@ -1441,7 +1404,7 @@
         const text = await res.text();
         let json;
         try { json = JSON.parse(text); } catch (err) {
-          throw new Error('Respon server bukan JSON valid. Pastikan Deployment v2.1 aktif.');
+          throw new Error('Respon server bukan JSON valid. Pastikan Deployment v2.2 aktif.');
         }
         if (!json.ok) {
           const errObj = new Error(json.error || 'Terjadi kesalahan di server pusat.');
@@ -1484,9 +1447,9 @@
             updateProfileUI();
           }
 
-          setConnState(true, 'Live v' + (res.version || '2.1'));
+          setConnState(true, 'Live v' + (res.version || '2.2'));
           document.getElementById('syncMeta').textContent =
-            'Sinkron: ' + shortTimeNow() + (config.autoPoll === 'ON' ? ' (Auto 45d)' : '');
+            'Sinkron: ' + shortTimeNow() + (config.autoPoll === 'ON' ? ' (Auto 30d)' : '');
 
           const curPending = (res.summary && res.summary.pendingBengkel) || 0;
           if (lastPendingCount !== null && curPending > lastPendingCount) {
@@ -1496,7 +1459,7 @@
           lastPendingCount = curPending;
 
           renderAll();
-          if (!silent) showToast('Data Live v2.1 berhasil dimuat');
+          if (!silent) showToast('Data Live berhasil diperbarui');
         } catch (err) {
           if (!err.authError) {
             setConnState(false, 'Koneksi Gagal');
@@ -1508,15 +1471,12 @@
       function setupPolling() {
         stopPolling();
         if (config.autoPoll === 'ON' && config.gasUrl && session && session.token) {
-          pollTimer = setInterval(() => refreshData(true), 45000);
+          pollTimer = setInterval(() => refreshData(true), 30000);
         }
       }
 
       function stopPolling() {
-        if (pollTimer) {
-          clearInterval(pollTimer);
-          pollTimer = null;
-        }
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
       }
 
       /* ==================== HELPERS ==================== */
@@ -1534,15 +1494,29 @@
         return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
       }
 
+      function fmtDateShort(str) {
+        if (!str) return '-';
+        const s = String(str).trim();
+        const m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[\sT](\d{2}):(\d{2}))?/);
+        if (m) {
+          const dmy = `${m[3]}/${m[2]}/${m[1].slice(2)}`;
+          return m[4] ? `${dmy} ${m[4]}:${m[5]}` : dmy;
+        }
+        const d = new Date(s);
+        if (!isNaN(d.getTime())) {
+          const p = n => String(n).padStart(2, '0');
+          return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${String(d.getFullYear()).slice(2)} ${p(d.getHours())}:${p(d.getMinutes())}`;
+        }
+        return s;
+      }
+
       function formatWaNumber(num) {
         let s = String(num || '').replace(/[^0-9]/g, '');
         if (s.startsWith('0')) s = '62' + s.slice(1);
         return s;
       }
 
-      function setLoading(on) {
-        document.getElementById('loadingBar').classList.toggle('active', Boolean(on));
-      }
+      function setLoading(on) { document.getElementById('loadingBar').classList.toggle('active', Boolean(on)); }
 
       function setConnState(ok, label) {
         document.getElementById('connDot').className = 'dot ' + (ok ? 'live' : 'off');
@@ -1555,7 +1529,7 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
       }
 
       function copyText(text, label) {
@@ -1589,7 +1563,19 @@
         return `<span class="badge badge-off">${esc(s || '-')}</span>`;
       }
 
-      /* ==================== UI UPDATES & RENDER ==================== */
+      function onlineLampHtml(bklObj) {
+        if (!bklObj) return '';
+        const isOn = Boolean(bklObj.IS_ONLINE);
+        const lastTxt = bklObj.LAST_SEEN ? fmtDateShort(bklObj.LAST_SEEN) : 'Belum pernah';
+        return `
+          <span class="online-pill ${isOn ? 'is-on' : 'is-off'}" title="Terakhir aktif: ${esc(lastTxt)}">
+            <span class="lamp ${isOn ? 'on' : 'off'}"></span>
+            ${isOn ? 'Online' : 'Offline'}
+          </span>
+        `;
+      }
+
+      /* ==================== RENDER ==================== */
       function updateProfileUI() {
         const u = (session && session.user) || {};
         document.getElementById('devName').textContent = u.name || 'Developer';
@@ -1607,6 +1593,7 @@
 
       function renderAll() {
         const bklAktif = db.bengkel.filter(b => b.STATUS === 'AKTIF').length;
+        const bklOnline = db.bengkel.filter(b => Boolean(b.IS_ONLINE)).length;
         const bklPending = db.bengkel.filter(b => b.STATUS === 'PENDING');
         const linkAvail = db.linkKunci.filter(l => l.STATUS === 'TERSEDIA').length;
         const paired = db.konsumen.filter(k => String(k.BENGKEL_TERHUBUNG || '').trim().length > 0).length;
@@ -1633,7 +1620,7 @@
         }
 
         document.getElementById('statAktifBengkel').textContent = bklAktif;
-        document.getElementById('statTotalBengkel').textContent = 'dari ' + db.bengkel.length + ' total';
+        document.getElementById('statOnlineBengkel').textContent = `${bklOnline} sedang online · total ${db.bengkel.length}`;
         document.getElementById('statPendingBengkel').textContent = bklPending.length;
         document.getElementById('statLinkTersedia').textContent = linkAvail;
         document.getElementById('statTotalKonsumen').textContent = db.konsumen.length;
@@ -1665,13 +1652,13 @@
           const perujukObj = mapBkl[perujukId];
           let refInfoHtml = '';
           if (perujukId === 'DEVELOPER') {
-            refInfoHtml = `<b>Perujuk:</b> DEVELOPER (Link Kunci: <code>${esc(b.KODE_LINK || '-')}</code>)`;
+            refInfoHtml = `<b>Perujuk:</b> DEVELOPER (Kode: <code>${esc(b.KODE_LINK || '-')}</code>)`;
           } else if (perujukObj) {
             const waRef = formatWaNumber(perujukObj.NO_WA);
             refInfoHtml = `
-              <div><b>Disarankan oleh Bengkel:</b> ${esc(perujukObj.NAMA_BENGKEL)} (<code>${esc(perujukId)}</code>)</div>
-              <div>Owner Perujuk: ${esc(perujukObj.OWNER || '-')} · WA: ${esc(perujukObj.NO_WA || '-')}</div>
-              ${waRef ? `<div style="margin-top:6px;"><a class="btn btn-success btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waRef}?text=${encodeURIComponent('Halo ' + (perujukObj.OWNER || perujukObj.NAMA_BENGKEL) + ', konfirmasi apakah benar Anda menyarankan bengkel ' + b.NAMA_BENGKEL + ' (' + b.ID_BENGKEL + ') untuk instal KSM?')}">Hubungi Perujuk (WA)</a></div>` : ''}
+              <div><b>Disarankan oleh:</b> ${esc(perujukObj.NAMA_BENGKEL)} (<code>${esc(perujukId)}</code>)</div>
+              <div>Owner: ${esc(perujukObj.OWNER || '-')} · WA: ${esc(perujukObj.NO_WA || '-')}</div>
+              ${waRef ? `<div style="margin-top:5px;"><a class="btn btn-success btn-xs" target="_blank" rel="noopener" href="https://wa.me/${waRef}?text=${encodeURIComponent('Halo ' + (perujukObj.OWNER || perujukObj.NAMA_BENGKEL) + ', konfirmasi apakah benar Anda menyarankan bengkel ' + b.NAMA_BENGKEL + ' (' + b.ID_BENGKEL + ') untuk instal KSM?')}">Konfirmasi Perujuk (WA)</a></div>` : ''}
             `;
           } else {
             refInfoHtml = `<b>Disarankan oleh:</b> <code>${esc(perujukId)}</code>`;
@@ -1682,21 +1669,22 @@
             <div class="queue-card">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
                 <div>
-                  <strong style="font-size:15px;">${esc(b.NAMA_BENGKEL)}</strong>
-                  <div class="sub-text">Owner: ${esc(b.OWNER || '-')} · Daftar: ${esc(b.TGL_DAFTAR || '-')}</div>
+                  <strong style="font-size:14px;">${esc(b.NAMA_BENGKEL)}</strong>
+                  <div class="sub-text">Owner: ${esc(b.OWNER || '-')} · ${esc(fmtDateShort(b.TGL_DAFTAR))}</div>
                 </div>
                 <span class="id-chip" data-copy="${esc(b.ID_BENGKEL)}" title="Salin ID Key">${esc(b.ID_BENGKEL)}</span>
               </div>
               <div class="sub-text" style="color:#CBD5E1;">
                 Gmail: ${esc(b.EMAIL || '-')} · WA: ${esc(b.NO_WA || '-')}<br>
                 Alamat: ${esc(b.ALAMAT || '-')}
-                ${b.LINK_MAPS ? ` · <a href="${esc(b.LINK_MAPS)}" target="_blank" rel="noopener" style="color:#7DD3FC;">Buka Maps</a>` : ''}
+                ${b.LINK_MAPS ? ` · <a href="${esc(b.LINK_MAPS)}" target="_blank" rel="noopener" style="color:#7DD3FC;">Maps</a>` : ''}
               </div>
               <div class="queue-ref-box">${refInfoHtml}</div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:2px;">
-                <button class="btn btn-primary btn-sm" data-open-akt="${esc(b.ID_BENGKEL)}">Verifikasi &amp; Aktifkan</button>
-                ${waPendaftar ? `<a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waPendaftar}">Chat Pendaftar</a>` : ''}
-                <button class="btn btn-danger btn-sm" data-tolak-bkl="${esc(b.ID_BENGKEL)}">Tolak</button>
+              <div class="act-group">
+                <button class="btn btn-primary btn-xs" data-open-akt="${esc(b.ID_BENGKEL)}">Verifikasi &amp; Aktifkan</button>
+                ${waPendaftar ? `<a class="btn btn-secondary btn-xs" target="_blank" rel="noopener" href="https://wa.me/${waPendaftar}">Chat WA</a>` : ''}
+                <button class="btn btn-danger btn-xs" data-tolak-bkl="${esc(b.ID_BENGKEL)}">Tolak</button>
+                <button class="btn btn-danger btn-xs" data-del-bkl="${esc(b.ID_BENGKEL)}">Hapus</button>
               </div>
             </div>
           `;
@@ -1708,38 +1696,59 @@
         const list = db.linkKunci.filter(l => f === 'ALL' || l.STATUS === f);
         const tbody = document.getElementById('linkKunciTableBody');
         if (!list.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada Link Kunci yang dibuat. Klik "+ Add Key LINK" di kanan atas.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Belum ada Link Kunci. Klik "+ Add Key LINK" di kanan atas.</td></tr>';
           return;
         }
+
+        const mapBkl = {};
+        db.bengkel.forEach(b => { mapBkl[b.ID_BENGKEL] = b; });
+
         tbody.innerHTML = list.map(l => {
-          const isAvail = l.STATUS === 'TERSEDIA';
+          const st = String(l.STATUS || '').toUpperCase();
+          const bklObj = l.ID_BENGKEL_TERDAFTAR ? mapBkl[l.ID_BENGKEL_TERDAFTAR] : null;
+          const isAvail = st === 'TERSEDIA';
+          const isAktif = st === 'AKTIF';
+          const isNonaktif = st === 'NONAKTIF' || st === 'DIBATALKAN';
+          const isPending = st === 'MENUNGGU_AKTIVASI';
+
           const waText = encodeURIComponent('Halo, ini Link Kunci Undangan resmi untuk instalasi & pendaftaran aplikasi Key Store Manager (KSM). Link ini khusus 1x pakai:\n\n' + l.URL_LENGKAP);
+
+          let toggleBtnHtml = '';
+          if (isAvail || isAktif) {
+            toggleBtnHtml = `<button class="btn btn-amber btn-xs" data-toggle-link="${esc(l.KODE_KUNCI)}" title="Nonaktifkan akses link/aplikasi">Nonaktifkan</button>`;
+          } else if (isNonaktif) {
+            toggleBtnHtml = `<button class="btn btn-success btn-xs" data-toggle-link="${esc(l.KODE_KUNCI)}" title="Aktifkan kembali link/aplikasi">Aktifkan</button>`;
+          }
+
           return `
             <tr>
               <td>
-                <span class="id-chip" data-copy="${esc(l.URL_LENGKAP)}" title="Klik untuk salin URL lengkap">${esc(l.KODE_KUNCI)}</span>
-                <div class="sub-text" style="max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(l.URL_LENGKAP)}</div>
-              </td>
-              <td>
-                <div>${esc(l.TARGET_CATATAN || '-')}</div>
-                <div class="sub-text">Dibuat: ${esc(l.TGL_BUAT || '-')}</div>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span class="id-chip" data-copy="${esc(l.URL_LENGKAP)}" title="Klik untuk salin URL lengkap">${esc(l.KODE_KUNCI)}</span>
+                  <strong style="font-size:12px;">${esc(l.TARGET_CATATAN || '-')}</strong>
+                </div>
+                <div class="sub-text">Buat: ${esc(fmtDateShort(l.TGL_BUAT))}</div>
               </td>
               <td>
                 ${l.ID_BENGKEL_TERDAFTAR
-                  ? `<span class="id-chip" data-copy="${esc(l.ID_BENGKEL_TERDAFTAR)}">${esc(l.ID_BENGKEL_TERDAFTAR)}</span>`
-                  : '<span class="sub-text">Belum terdaftar</span>'}
+                  ? `<div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start;">
+                      <span class="id-chip" data-copy="${esc(l.ID_BENGKEL_TERDAFTAR)}">${esc(l.ID_BENGKEL_TERDAFTAR)}</span>
+                      ${bklObj ? onlineLampHtml(bklObj) : '<span class="sub-text">Data bengkel terhapus</span>'}
+                     </div>`
+                  : '<span class="sub-text">Belum dipakai</span>'}
               </td>
               <td>
-                ${statusBadge(l.STATUS)}
-                <div class="sub-text">Exp: ${esc(l.TGL_EXPIRED_LINK || '-')}</div>
+                ${statusBadge(st)}
+                <div class="sub-text">Exp: ${esc(fmtDateShort(l.TGL_EXPIRED_LINK))}</div>
               </td>
               <td><div class="silsilah-text">${esc(l.KETERANGAN_SILSILAH || '-')}</div></td>
               <td>
-                <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                  ${isAvail ? `<button class="btn btn-secondary btn-sm" data-copy="${esc(l.URL_LENGKAP)}">Salin Link</button>` : ''}
-                  ${isAvail ? `<a class="btn btn-success btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${waText}">Kirim WA</a>` : ''}
-                  ${isAvail ? `<button class="btn btn-danger btn-sm" data-cancel-link="${esc(l.KODE_KUNCI)}">Batalkan</button>` : ''}
-                  ${l.STATUS === 'MENUNGGU_AKTIVASI' && l.ID_BENGKEL_TERDAFTAR ? `<button class="btn btn-primary btn-sm" data-open-akt="${esc(l.ID_BENGKEL_TERDAFTAR)}">Verifikasi</button>` : ''}
+                <div class="act-group">
+                  ${isAvail ? `<button class="btn btn-secondary btn-xs" data-copy="${esc(l.URL_LENGKAP)}">Salin</button>` : ''}
+                  ${isAvail ? `<a class="btn btn-success btn-xs" target="_blank" rel="noopener" href="https://wa.me/?text=${waText}">WA</a>` : ''}
+                  ${isPending && l.ID_BENGKEL_TERDAFTAR ? `<button class="btn btn-primary btn-xs" data-open-akt="${esc(l.ID_BENGKEL_TERDAFTAR)}">Verifikasi</button>` : ''}
+                  ${toggleBtnHtml}
+                  <button class="btn btn-danger btn-xs" data-del-link="${esc(l.KODE_KUNCI)}">Hapus</button>
                 </div>
               </td>
             </tr>
@@ -1758,47 +1767,51 @@
 
         const tbody = document.getElementById('bengkelTableBody');
         if (!list.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada data bengkel yang cocok.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Belum ada data bengkel yang cocok.</td></tr>';
           return;
         }
 
         tbody.innerHTML = list.map(b => {
           const isAktif = b.STATUS === 'AKTIF';
           const isPending = b.STATUS === 'PENDING';
-          const hasUrl = String(b.URL_GAS_BENGKEL || '').trim().length > 10;
           const linkKmk = baseUrlKmk + '?b=' + encodeURIComponent(b.ID_BENGKEL);
           const linkRefKsm = baseUrlKsm + '?ref=' + encodeURIComponent(b.ID_BENGKEL);
+          const lastSeenStr = b.LAST_SEEN ? fmtDateShort(b.LAST_SEEN) : 'Belum pernah';
 
           return `
             <tr>
               <td>
-                <span class="id-chip" data-copy="${esc(b.ID_BENGKEL)}" title="Salin ID Key">${esc(b.ID_BENGKEL)}</span>
-                <div class="sub-text">${esc(b.TGL_DAFTAR || '')}</div>
+                <div style="display:flex; flex-direction:column; gap:5px; align-items:flex-start;">
+                  <span class="id-chip" data-copy="${esc(b.ID_BENGKEL)}" title="Salin ID Key">${esc(b.ID_BENGKEL)}</span>
+                  ${onlineLampHtml(b)}
+                  <div class="sub-text">Aktif: ${esc(lastSeenStr)}</div>
+                </div>
               </td>
               <td>
                 <strong>${esc(b.NAMA_BENGKEL)}</strong>
-                <div class="sub-text">Owner: ${esc(b.OWNER || '-')} · WA: ${esc(b.NO_WA || '-')}</div>
-                <div class="sub-text">${esc(b.ALAMAT || '-')} ${b.LINK_MAPS ? `· <a href="${esc(b.LINK_MAPS)}" target="_blank" rel="noopener" style="color:#7DD3FC;">Maps</a>` : ''}</div>
+                <div class="sub-text">${esc(b.OWNER || '-')} · ${esc(b.NO_WA || '-')}</div>
+                <div class="sub-text">${esc(b.EMAIL || '-')}</div>
               </td>
               <td>
                 <span class="badge badge-purple">${esc(b.DISARANKAN_OLEH || 'DEVELOPER')}</span>
-                <div class="silsilah-text">${esc(b.KETERANGAN_SILSILAH || '-')}</div>
+                <div class="silsilah-text" style="margin-top:3px;">${esc(b.KETERANGAN_SILSILAH || '-')}</div>
               </td>
               <td>
-                <div>${b.TGL_EXPIRED ? `<span class="badge badge-info">Exp: ${esc(b.TGL_EXPIRED)}</span>` : '<span class="badge badge-ok">Masa Manfaat</span>'}</div>
-                <div class="sub-text">Server: ${hasUrl ? 'Terpasang' : 'Belum diisi'}</div>
+                <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start;">
+                  ${statusBadge(b.STATUS)}
+                  <span class="sub-text">${b.TGL_EXPIRED ? ('Exp: ' + esc(fmtDateShort(b.TGL_EXPIRED))) : 'Masa Manfaat'}</span>
+                </div>
               </td>
               <td>
-                ${statusBadge(b.STATUS)}
-                ${b.NOTIFIKASI_PUSAT ? '<div class="sub-text" style="color:#FCD34D;">Ada notifikasi aktif</div>' : ''}
-              </td>
-              <td>
-                <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                  ${isPending ? `<button class="btn btn-primary btn-sm" data-open-akt="${esc(b.ID_BENGKEL)}">Verifikasi</button>` : ''}
-                  ${isAktif ? `<button class="btn btn-secondary btn-sm" data-copy="${esc(linkKmk)}" title="Link untuk Konsumen KeyMotorku">Link KMK</button>` : ''}
-                  ${isAktif ? `<button class="btn btn-secondary btn-sm" data-copy="${esc(linkRefKsm)}" title="Link Rekomendasi sesama Bengkel KSM">Link Ref</button>` : ''}
-                  <button class="btn btn-secondary btn-sm" data-edit-bkl="${esc(b.ID_BENGKEL)}">Edit</button>
-                  ${!isPending && b.STATUS !== 'DITOLAK' ? `<button class="btn ${isAktif ? 'btn-danger' : 'btn-success'} btn-sm" data-toggle-bkl="${esc(b.ID_BENGKEL)}">${isAktif ? 'Matikan' : 'Aktifkan'}</button>` : ''}
+                <div class="act-group">
+                  ${isPending ? `<button class="btn btn-primary btn-xs" data-open-akt="${esc(b.ID_BENGKEL)}">Verifikasi</button>` : ''}
+                  ${isAktif ? `<button class="btn btn-secondary btn-xs" data-copy="${esc(linkKmk)}" title="Link Konsumen KMK">KMK</button>` : ''}
+                  ${isAktif ? `<button class="btn btn-secondary btn-xs" data-copy="${esc(linkRefKsm)}" title="Link Rekomendasi KSM">Ref</button>` : ''}
+                  <button class="btn btn-secondary btn-xs" data-edit-bkl="${esc(b.ID_BENGKEL)}">Edit</button>
+                  ${!isPending && b.STATUS !== 'DITOLAK'
+                    ? `<button class="btn ${isAktif ? 'btn-amber' : 'btn-success'} btn-xs" data-toggle-bkl="${esc(b.ID_BENGKEL)}">${isAktif ? 'Nonaktifkan' : 'Aktifkan'}</button>`
+                    : ''}
+                  <button class="btn btn-danger btn-xs" data-del-bkl="${esc(b.ID_BENGKEL)}">Hapus</button>
                 </div>
               </td>
             </tr>
@@ -1833,7 +1846,7 @@
 
         const tbody = document.getElementById('konsumenTableBody');
         if (!list.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada data konsumen yang cocok.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada data konsumen.</td></tr>';
           return;
         }
         tbody.innerHTML = list.map(k => {
@@ -1846,7 +1859,7 @@
             <tr>
               <td>
                 <span class="id-chip" data-copy="${esc(k.ID_KONSUMEN)}">${esc(k.ID_KONSUMEN)}</span>
-                <div class="sub-text">${esc(k.TGL_DAFTAR || '')}</div>
+                <div class="sub-text">${esc(fmtDateShort(k.TGL_DAFTAR))}</div>
               </td>
               <td>
                 <strong>${esc(k.NAMA)}</strong>
@@ -1856,9 +1869,10 @@
               <td>${pairHtml}</td>
               <td>${statusBadge(k.STATUS)}</td>
               <td>
-                <div style="display:flex; gap:6px;">
-                  <button class="btn btn-secondary btn-sm" data-edit-ksm="${esc(k.ID_KONSUMEN)}">Edit / Pairing</button>
-                  <button class="btn ${isAktif ? 'btn-danger' : 'btn-success'} btn-sm" data-toggle-ksm="${esc(k.ID_KONSUMEN)}">${isAktif ? 'Blokir' : 'Aktifkan'}</button>
+                <div class="act-group">
+                  <button class="btn btn-secondary btn-xs" data-edit-ksm="${esc(k.ID_KONSUMEN)}">Edit</button>
+                  <button class="btn ${isAktif ? 'btn-amber' : 'btn-success'} btn-xs" data-toggle-ksm="${esc(k.ID_KONSUMEN)}">${isAktif ? 'Blokir' : 'Aktifkan'}</button>
+                  <button class="btn btn-danger btn-xs" data-del-ksm="${esc(k.ID_KONSUMEN)}">Hapus</button>
                 </div>
               </td>
             </tr>
@@ -1877,7 +1891,7 @@
 
         const tbody = document.getElementById('feedbackTableBody');
         if (!list.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada laporan, saran, atau penilaian masuk.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Belum ada laporan atau rating masuk.</td></tr>';
           return;
         }
         tbody.innerHTML = list.map(u => {
@@ -1887,25 +1901,23 @@
             <tr>
               <td>
                 <span class="id-chip">${esc(u.ID_TIKET)}</span>
-                <div class="sub-text">${esc(u.WAKTU || '')}</div>
+                <div class="sub-text">${esc(fmtDateShort(u.WAKTU))}</div>
               </td>
               <td>
                 <span class="badge ${u.SUMBER_APP === 'KSM' ? 'badge-purple' : 'badge-info'}">${esc(u.SUMBER_APP)}</span>
                 <div style="margin-top:3px;"><strong>${esc(u.PENGIRIM_NAMA)}</strong></div>
-                <div class="sub-text">${esc(u.PENGIRIM_ID)} ${u.TARGET_BENGKEL && u.TARGET_BENGKEL !== '-' ? '→ ' + esc(u.TARGET_BENGKEL) : ''}</div>
+                <div class="sub-text">${esc(u.PENGIRIM_ID)}</div>
               </td>
               <td>
                 <span class="pair-chip">${esc(u.KATEGORI)}</span>
                 ${stars}
               </td>
-              <td style="max-width:360px;">
-                <div style="line-height:1.45;">${esc(u.PESAN)}</div>
-                ${u.BALASAN_DEVELOPER ? `<div class="silsilah-text" style="margin-top:6px; padding-top:5px; border-top:1px dashed rgba(148,163,184,0.25);"><b>Balasan Developer:</b> ${esc(u.BALASAN_DEVELOPER)}</div>` : ''}
+              <td style="max-width:340px;">
+                <div style="line-height:1.4;">${esc(u.PESAN)}</div>
+                ${u.BALASAN_DEVELOPER ? `<div class="silsilah-text" style="margin-top:5px; padding-top:4px; border-top:1px dashed rgba(148,163,184,0.25);"><b>Balasan:</b> ${esc(u.BALASAN_DEVELOPER)}</div>` : ''}
               </td>
               <td>${statusBadge(u.STATUS_TIKET)}</td>
-              <td>
-                <button class="btn btn-primary btn-sm" data-balas-tiket="${esc(u.ID_TIKET)}">Balas / Solusi</button>
-              </td>
+              <td><button class="btn btn-primary btn-xs" data-balas-tiket="${esc(u.ID_TIKET)}">Balas</button></td>
             </tr>
           `;
         }).join('');
@@ -1916,7 +1928,7 @@
           if (!items.length) return '<tr><td colspan="4" class="empty-row">Belum ada aktivitas tercatat.</td></tr>';
           return items.map(l => `
             <tr>
-              <td style="white-space:nowrap; color:#94A3B8;">${esc(l.WAKTU)}</td>
+              <td style="white-space:nowrap; color:#94A3B8;">${esc(fmtDateShort(l.WAKTU))}</td>
               <td><span class="pair-chip">${esc(l.AKSI)}</span></td>
               <td><code>${esc(l.TARGET_ID)}</code></td>
               <td>${esc(l.DETAIL)}</td>
@@ -1957,14 +1969,30 @@
         }
       }
 
-      async function cancelLinkKunci(kode) {
-        if (!confirm('Batalkan Link Kunci ' + kode + '? Link tidak akan bisa dipakai lagi.')) return;
+      async function toggleLinkKunci(kode) {
+        const l = db.linkKunci.find(x => x.KODE_KUNCI === kode);
+        const st = l ? String(l.STATUS || '').toUpperCase() : '';
+        const msg = (st === 'AKTIF' || st === 'TERSEDIA')
+          ? `Nonaktifkan ${kode}? Jika sudah terhubung ke bengkel, seluruh slot homescreen KSM bengkel tersebut akan terkunci.`
+          : `Aktifkan kembali ${kode}?`;
+        if (!confirm(msg)) return;
         try {
-          const res = await callGas('cancelLinkKunci', { kode });
+          const res = await callGas('toggleLinkKunci', { kode });
+          showToast(res.message || ('Status ' + kode + ' diperbarui'));
+          await refreshData(true);
+        } catch (err) {
+          if (!err.authError) showToast('Gagal ubah status: ' + err.message);
+        }
+      }
+
+      async function deleteLinkKunci(kode) {
+        if (!confirm('Hapus permanen Link Kunci ' + kode + ' dari database?')) return;
+        try {
+          const res = await callGas('deleteLinkKunci', { kode });
           showToast(res.message);
           await refreshData(true);
         } catch (err) {
-          if (!err.authError) showToast('Gagal batal: ' + err.message);
+          if (!err.authError) showToast('Gagal hapus link: ' + err.message);
         }
       }
 
@@ -1979,10 +2007,9 @@
         document.getElementById('fAktUrlGas').value = b.URL_GAS_BENGKEL || '';
 
         document.getElementById('aktInfoBox').innerHTML = `
-          <div><b>Bengkel Pendaftar:</b> ${esc(b.NAMA_BENGKEL)} (Owner: ${esc(b.OWNER || '-')})</div>
-          <div><b>ID Key Terdaftar:</b> <code>${esc(b.ID_BENGKEL)}</code></div>
-          <div><b>Disarankan Oleh:</b> <code>${esc(perujuk)}</code> · Kode Link: <code>${esc(b.KODE_LINK || '-')}</code></div>
-          <div><b>Silsilah Setelah Aktif:</b> <code>${esc(b.ID_BENGKEL)} disarankan oleh ${esc(perujuk)}</code></div>
+          <div><b>Bengkel:</b> ${esc(b.NAMA_BENGKEL)} (Owner: ${esc(b.OWNER || '-')})</div>
+          <div><b>ID Key:</b> <code>${esc(b.ID_BENGKEL)}</code></div>
+          <div><b>Perujuk:</b> <code>${esc(perujuk)}</code> · Kode: <code>${esc(b.KODE_LINK || '-')}</code></div>
         `;
         openModal('modalAktivasi');
       }
@@ -2008,7 +2035,7 @@
       }
 
       async function tolakBengkel(idBengkel) {
-        const alasan = prompt('Masukkan alasan penolakan untuk ' + idBengkel + ' (Gmail diblokir permanen):', 'Tidak lolos verifikasi perujuk / bengkel tidak valid');
+        const alasan = prompt('Alasan penolakan untuk ' + idBengkel + ' (Gmail diblokir permanen):', 'Tidak lolos verifikasi');
         if (alasan === null) return;
         try {
           const res = await callGas('tolakBengkel', { idBengkel, alasan });
@@ -2023,7 +2050,7 @@
       function openBengkelForm(id) {
         const item = id ? db.bengkel.find(b => b.ID_BENGKEL === id) : null;
         document.getElementById('fBklIsEdit').value = item ? '1' : '0';
-        document.getElementById('modalBengkelTitle').textContent = item ? ('Edit Bengkel — ' + item.ID_BENGKEL) : 'Input Bengkel Manual (Developer)';
+        document.getElementById('modalBengkelTitle').textContent = item ? ('Edit Bengkel — ' + item.ID_BENGKEL) : 'Input Bengkel Manual';
         const idEl = document.getElementById('fBklId');
         idEl.value = item ? item.ID_BENGKEL : '';
         idEl.readOnly = Boolean(item);
@@ -2070,12 +2097,29 @@
       }
 
       async function toggleBengkel(id) {
+        const b = db.bengkel.find(x => x.ID_BENGKEL === id);
+        const isAktif = b && b.STATUS === 'AKTIF';
+        const msg = isAktif
+          ? `Nonaktifkan ${id}? Seluruh slot homescreen KSM bengkel ini akan terkunci (tidak bisa diklik).`
+          : `Aktifkan kembali bengkel ${id}?`;
+        if (!confirm(msg)) return;
         try {
           const res = await callGas('toggleBengkel', { id });
           showToast(`Status ${id} -> ${res.status}`);
           await refreshData(true);
         } catch (err) {
           if (!err.authError) showToast('Gagal ubah status: ' + err.message);
+        }
+      }
+
+      async function deleteBengkel(id) {
+        if (!confirm('Hapus permanen data bengkel ' + id + ' dari MASTER_BENGKEL?')) return;
+        try {
+          const res = await callGas('deleteBengkel', { id });
+          showToast(res.message);
+          await refreshData(true);
+        } catch (err) {
+          if (!err.authError) showToast('Gagal hapus bengkel: ' + err.message);
         }
       }
 
@@ -2135,6 +2179,17 @@
         }
       }
 
+      async function deleteKonsumen(id) {
+        if (!confirm('Hapus permanen data konsumen ' + id + '?')) return;
+        try {
+          const res = await callGas('deleteKonsumen', { id });
+          showToast(res.message);
+          await refreshData(true);
+        } catch (err) {
+          if (!err.authError) showToast('Gagal hapus konsumen: ' + err.message);
+        }
+      }
+
       function openBalasModal(idTiket) {
         const u = db.umpanBalik.find(x => x.ID_TIKET === idTiket);
         if (!u) return;
@@ -2142,7 +2197,7 @@
         document.getElementById('fBalasStatus').value = u.STATUS_TIKET === 'SELESAI' ? 'SELESAI' : 'DIBALAS';
         document.getElementById('fBalasTeks').value = u.BALASAN_DEVELOPER || '';
         document.getElementById('balasInfoBox').innerHTML = `
-          <div><b>Tiket:</b> <code>${esc(u.ID_TIKET)}</code> · Sumber: <b>${esc(u.SUMBER_APP)}</b> · Kategori: ${esc(u.KATEGORI)}</div>
+          <div><b>Tiket:</b> <code>${esc(u.ID_TIKET)}</code> · <b>${esc(u.SUMBER_APP)}</b> · ${esc(u.KATEGORI)}</div>
           <div><b>Pengirim:</b> ${esc(u.PENGIRIM_NAMA)} (<code>${esc(u.PENGIRIM_ID)}</code>)</div>
           <div style="margin-top:6px;"><b>Pesan:</b> ${esc(u.PESAN)}</div>
         `;
@@ -2153,7 +2208,7 @@
         const idTiket = document.getElementById('fBalasTiketId').value.trim();
         const balasan = document.getElementById('fBalasTeks').value.trim();
         const statusTiket = document.getElementById('fBalasStatus').value;
-        if (!balasan) return showToast('Isi balasan/solusi wajib diisi.');
+        if (!balasan) return showToast('Isi balasan wajib diisi.');
         try {
           const res = await callGas('balasUmpanBalik', { idTiket, balasan, statusTiket });
           closeModal('modalBalas');
@@ -2190,33 +2245,24 @@
 
       /* ==================== NAVIGASI & EVENTS ==================== */
       function switchView(viewName) {
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.view === viewName);
-        });
-        document.querySelectorAll('.view-panel').forEach(p => {
-          p.classList.toggle('active', p.id === 'view-' + viewName);
-        });
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewName));
+        document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === 'view-' + viewName));
         const meta = VIEW_META[viewName] || ['Admin Pusat', ''];
         document.getElementById('pageTitle').textContent = meta[0];
         document.getElementById('pageSub').textContent = meta[1];
       }
 
-      // Login screen events
       document.getElementById('btnSaveLoginSetup').addEventListener('click', function () {
         const url = document.getElementById('loginCfgUrl').value.trim();
         const cid = document.getElementById('loginCfgClientId').value.trim();
         const dev = document.getElementById('loginCfgDevice').value.trim() || 'PC Admin';
-        if (!url || !url.includes('/exec')) {
-          return setLoginMessage('URL Web App tidak valid (wajib berakhiran /exec).', 'err');
-        }
-        if (!cid || !cid.includes('.apps.googleusercontent.com')) {
-          return setLoginMessage('Google Client ID tidak valid (wajib berakhiran .apps.googleusercontent.com).', 'err');
-        }
+        if (!url || !url.includes('/exec')) return setLoginMessage('URL Web App wajib berakhiran /exec.', 'err');
+        if (!cid || !cid.includes('.apps.googleusercontent.com')) return setLoginMessage('Google Client ID tidak valid.', 'err');
         config.gasUrl = url;
         config.clientId = cid;
         config.deviceLabel = dev;
         saveConfig();
-        showLoginGate('Pengaturan disimpan di PC ini. Silakan klik tombol Login dengan Google.', false);
+        showLoginGate('Pengaturan disimpan. Silakan klik tombol Login dengan Google.', false);
       });
 
       document.getElementById('btnToggleLoginSetup').addEventListener('click', function () {
@@ -2224,7 +2270,6 @@
         box.style.display = (box.style.display === 'none') ? 'block' : 'none';
       });
 
-      // Dashboard nav & modals
       document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
       document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.jump)));
       document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
@@ -2239,9 +2284,7 @@
       document.getElementById('btnSubmitAddKeyLink').addEventListener('click', submitAddKeyLink);
 
       document.getElementById('btnSubmitAktivasi').addEventListener('click', submitAktivasi);
-      document.getElementById('btnTolakDariModal').addEventListener('click', () => {
-        tolakBengkel(document.getElementById('fAktTargetId').value.trim());
-      });
+      document.getElementById('btnTolakDariModal').addEventListener('click', () => tolakBengkel(document.getElementById('fAktTargetId').value.trim()));
 
       document.getElementById('btnAddBengkel').addEventListener('click', () => openBengkelForm(null));
       document.getElementById('btnSubmitBengkel').addEventListener('click', submitBengkel);
@@ -2271,8 +2314,11 @@
         const tolakEl = e.target.closest('[data-tolak-bkl]');
         if (tolakEl) return tolakBengkel(tolakEl.dataset.tolakBkl);
 
-        const cancelLink = e.target.closest('[data-cancel-link]');
-        if (cancelLink) return cancelLinkKunci(cancelLink.dataset.cancelLink);
+        const togLink = e.target.closest('[data-toggle-link]');
+        if (togLink) return toggleLinkKunci(togLink.dataset.toggleLink);
+
+        const delLink = e.target.closest('[data-del-link]');
+        if (delLink) return deleteLinkKunci(delLink.dataset.delLink);
 
         const editBkl = e.target.closest('[data-edit-bkl]');
         if (editBkl) return openBengkelForm(editBkl.dataset.editBkl);
@@ -2280,11 +2326,17 @@
         const togBkl = e.target.closest('[data-toggle-bkl]');
         if (togBkl) return toggleBengkel(togBkl.dataset.toggleBkl);
 
+        const delBkl = e.target.closest('[data-del-bkl]');
+        if (delBkl) return deleteBengkel(delBkl.dataset.delBkl);
+
         const editKsm = e.target.closest('[data-edit-ksm]');
         if (editKsm) return openKonsumenForm(editKsm.dataset.editKsm);
 
         const togKsm = e.target.closest('[data-toggle-ksm]');
         if (togKsm) return toggleKonsumen(togKsm.dataset.toggleKsm);
+
+        const delKsm = e.target.closest('[data-del-ksm]');
+        if (delKsm) return deleteKonsumen(delKsm.dataset.delKsm);
 
         const balasEl = e.target.closest('[data-balas-tiket]');
         if (balasEl) return openBalasModal(balasEl.dataset.balasTiket);
@@ -2304,7 +2356,7 @@
       document.getElementById('btnTestInitGas').addEventListener('click', async function () {
         try {
           const res = await callGas('init');
-          showToast(res.message || 'Koneksi v2.1 OK!');
+          showToast(res.message || 'Koneksi v2.2 OK!');
         } catch (err) {
           if (!err.authError) showToast('Tes gagal: ' + err.message);
         }
