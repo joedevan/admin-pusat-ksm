@@ -24,7 +24,7 @@
       --muted: #94A3B8;
     }
 
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -387,6 +387,7 @@
     }
     .alert-banner.hidden { display: none; }
     .alert-amber { background: rgba(245, 158, 11, 0.13); border: 1px solid rgba(245, 158, 11, 0.4); color: #FDE68A; }
+    .alert-sky { background: rgba(56, 189, 248, 0.13); border: 1px solid rgba(56, 189, 248, 0.42); color: #BAE6FD; }
 
     /* STATS */
     .stats-grid {
@@ -751,6 +752,11 @@
           <button class="btn btn-primary btn-sm" data-jump="invites">Proses Antrean</button>
         </div>
 
+        <div class="alert-banner alert-sky hidden" id="feedbackBanner">
+          <div id="feedbackBannerText">Ada Saran, Kritik, atau Rating baru dari Chat Asisten / Mitra.</div>
+          <button class="btn btn-primary btn-sm" data-jump="feedback">Lihat Laporan</button>
+        </div>
+
         <!-- 1. RINGKASAN PUSAT -->
         <section class="view-panel active" id="view-overview">
           <div class="stats-grid">
@@ -917,6 +923,12 @@
             <div class="card-head">
               <div class="card-title">Laporan, Kritik, Saran &amp; Rating (UMPAN_BALIK)</div>
               <div class="toolbar">
+                <select class="select" id="filterKategoriFeedback">
+                  <option value="ALL">Semua Kategori</option>
+                  <option value="SARAN">SARAN</option>
+                  <option value="KRITIK">KRITIK</option>
+                  <option value="RATING">RATING</option>
+                </select>
                 <select class="select" id="filterSumberFeedback">
                   <option value="ALL">Semua Sumber</option>
                   <option value="KSM">Bengkel (KSM)</option>
@@ -1319,6 +1331,7 @@
       let baseUrlKsm = 'https://joedevan.github.io/keystore-manager/';
       let baseUrlKmk = 'https://joedevan.github.io/KeyMotorku/';
       let lastPendingCount = null;
+      let lastTiketBaruCount = null;
       let pollTimer = null;
       let gisRetryTimer = null;
       let pendingUploadLogoBase64 = '';
@@ -1455,6 +1468,7 @@
         saveSession(null);
         db = { bengkel: [], konsumen: [], linkKunci: [], umpanBalik: [], logs: [] };
         lastPendingCount = null;
+        lastTiketBaruCount = null;
         try {
           if (window.google && window.google.accounts && window.google.accounts.id) {
             window.google.accounts.id.disableAutoSelect();
@@ -1530,6 +1544,15 @@
             showToast('NOTIFIKASI: Ada pengajuan bengkel baru menunggu aktivasi!');
           }
           lastPendingCount = curPending;
+
+          const curTiketBaru = db.umpanBalik.filter(u => String(u.STATUS_TIKET || '').toUpperCase() === 'BARU').length;
+          if (lastTiketBaruCount !== null && curTiketBaru > lastTiketBaruCount) {
+            const latest = db.umpanBalik[0];
+            const infoKat = latest ? `${latest.KATEGORI || 'MASUKAN'} dari ${latest.PENGIRIM_NAMA || 'Mitra'}` : 'Saran/Kritik/Rating baru';
+            playBeep();
+            showToast('NOTIFIKASI BARU: ' + infoKat);
+          }
+          lastTiketBaruCount = curTiketBaru;
 
           renderAll();
           if (!silent) showToast('Data Live berhasil diperbarui');
@@ -1705,7 +1728,8 @@
         const bklPending = db.bengkel.filter(b => b.STATUS === 'PENDING');
         const linkAvail = db.linkKunci.filter(l => l.STATUS === 'TERSEDIA').length;
         const paired = db.konsumen.filter(k => String(k.BENGKEL_TERHUBUNG || '').trim().length > 0).length;
-        const tiketBaru = db.umpanBalik.filter(u => u.STATUS_TIKET === 'BARU').length;
+        const tiketBaruList = db.umpanBalik.filter(u => String(u.STATUS_TIKET || '').toUpperCase() === 'BARU');
+        const tiketBaru = tiketBaruList.length;
 
         const elPend = document.getElementById('navCountPending');
         elPend.textContent = bklPending.length;
@@ -1725,6 +1749,19 @@
             `<b>Ada ${bklPending.length} pengajuan bengkel (PENDING) menunggu aktivasi!</b> Cek data perujuk &amp; lakukan cocok-silang ID Key.`;
         } else {
           pBanner.classList.add('hidden');
+        }
+
+        const fBanner = document.getElementById('feedbackBanner');
+        if (tiketBaru > 0) {
+          fBanner.classList.remove('hidden');
+          const topItem = tiketBaruList[0];
+          const ringkasTop = topItem
+            ? ` · Terbaru: <b>${esc(topItem.KATEGORI || 'MASUKAN')}</b> dari <b>${esc(topItem.PENGIRIM_NAMA || 'Mitra')}</b>`
+            : '';
+          document.getElementById('feedbackBannerText').innerHTML =
+            `<b>Ada ${tiketBaru} umpan balik baru (Saran / Kritik / Rating) belum dibalas!</b>${ringkasTop}`;
+        } else {
+          fBanner.classList.add('hidden');
         }
 
         document.getElementById('statAktifBengkel').textContent = bklAktif;
@@ -2002,9 +2039,11 @@
       }
 
       function renderFeedbackTable() {
+        const fKat = document.getElementById('filterKategoriFeedback').value;
         const fSrc = document.getElementById('filterSumberFeedback').value;
         const fSt = document.getElementById('filterStatusFeedback').value;
         const list = db.umpanBalik.filter(u => {
+          if (fKat !== 'ALL' && String(u.KATEGORI || '').toUpperCase() !== fKat) return false;
           if (fSrc !== 'ALL' && u.SUMBER_APP !== fSrc) return false;
           if (fSt !== 'ALL' && u.STATUS_TIKET !== fSt) return false;
           return true;
@@ -2482,6 +2521,7 @@
       document.getElementById('filterStatusBengkel').addEventListener('change', renderBengkelTable);
       document.getElementById('searchKonsumen').addEventListener('input', renderKonsumenTable);
       document.getElementById('filterBengkelKonsumen').addEventListener('change', renderKonsumenTable);
+      document.getElementById('filterKategoriFeedback').addEventListener('change', renderFeedbackTable);
       document.getElementById('filterSumberFeedback').addEventListener('change', renderFeedbackTable);
       document.getElementById('filterStatusFeedback').addEventListener('change', renderFeedbackTable);
 
@@ -2508,7 +2548,7 @@
         if (editBkl) return openBengkelForm(editBkl.dataset.editBkl);
 
         const togBkl = e.target.closest('[data-toggle-bkl]');
-        if (togBkl) return toggleBengkel(togBkl.dataset.toggleBkl);
+        if (togBkl) return toggleBengkel(togBkl.dataset.toggle-bkl);
 
         const delBkl = e.target.closest('[data-del-bkl]');
         if (delBkl) return deleteBengkel(delBkl.dataset.delBkl);
